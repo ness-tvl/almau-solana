@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NESS Vault</title>
+<meta name="description" content="Liquidity Vault для токена NESS в Solana devnet — AlmaU, неделя 8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23A47B2C'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23F2F3EE'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --steel: #E4E8E3;
+    --plate: #F2F3EE;
+    --ink: #1E2927;
+    --ink-soft: #55625F;
+    --rule: #C9D0CA;
+    --brass: #A47B2C;
+    --brass-deep: #7E5D1E;
+    --patina: #2E6B5F;
+    --alert: #A3432B;
+    --radius-panel: 14px;
+    --radius-ctl: 999px;
+    --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+    --sans: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--steel);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  a { color: var(--patina); text-underline-offset: 3px; }
+  a:hover { color: var(--ink); }
+  :focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; border-radius: 6px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- header ---------- */
+  header.top { padding: 20px 0; }
+  header.top .wrap { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .brand { font-weight: 800; font-size: 20px; letter-spacing: -0.01em; margin-right: auto; display: flex; align-items: center; gap: 10px; }
+  .brand svg { width: 26px; height: 26px; }
+  .net { font-size: 14px; color: var(--patina); display: inline-flex; align-items: center; gap: 6px; }
+  .net::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--patina); }
+
+  button {
+    font: inherit; font-size: 15px; font-weight: 500; cursor: pointer;
+    border-radius: var(--radius-ctl); padding: 10px 20px; border: 1.5px solid var(--ink);
+    background: transparent; color: var(--ink);
+  }
+  button.primary { background: var(--brass); border-color: var(--brass); color: #fff; }
+  button.primary:hover:not(:disabled) { background: var(--brass-deep); border-color: var(--brass-deep); }
+  button.ghost:hover:not(:disabled) { background: var(--plate); }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  .wallet-chip { font-family: var(--mono); font-size: 14px; }
+
+  /* ---------- hero ---------- */
+  .hero { display: grid; grid-template-columns: minmax(280px, 440px) 1fr; gap: 56px; align-items: center; padding: 24px 0 56px; }
+  .dial { width: 100%; aspect-ratio: 1; }
+  .dial .face { fill: var(--plate); stroke: var(--rule); stroke-width: 1.5; }
+  .dial .tick { stroke: var(--ink-soft); stroke-width: 1.4; }
+  .dial .tick.major { stroke: var(--ink); stroke-width: 2.4; }
+  .dial .track { fill: none; stroke: var(--rule); stroke-width: 14; }
+  .dial .fill { fill: none; stroke: var(--brass); stroke-width: 14; stroke-linecap: round; transition: stroke-dashoffset 1.2s cubic-bezier(.2,.7,.2,1); }
+  .dial .hub { fill: var(--steel); stroke: var(--rule); stroke-width: 1.5; }
+  .dial .rotor { transform-origin: 200px 200px; }
+  .dial.spin .rotor { animation: unlock 1.6s cubic-bezier(.3,.6,.2,1) both; }
+  @keyframes unlock { 0% { transform: rotate(-160deg); } 60% { transform: rotate(18deg); } 100% { transform: rotate(0); } }
+  .dial text { font-family: var(--sans); fill: var(--ink); text-anchor: middle; }
+  .dial .big { font-size: 48px; font-weight: 800; letter-spacing: -0.02em; }
+  .dial .small { font-size: 15px; fill: var(--ink-soft); }
+
+  h1 { font-size: clamp(44px, 7vw, 84px); line-height: .95; letter-spacing: -0.035em; font-weight: 800; margin: 0 0 18px; }
+  .lede { font-size: 19px; color: var(--ink-soft); max-width: 34em; margin: 0 0 28px; }
+  .facts { display: grid; grid-template-columns: repeat(4, auto); gap: 8px 32px; justify-content: start; margin: 0; }
+  .facts dt { font-size: 14px; color: var(--ink-soft); }
+  .facts dd { margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.01em; }
+  .status-open { color: var(--patina); }
+  .status-paused { color: var(--alert); }
+
+  /* ---------- panels ---------- */
+  .grid2 { display: grid; grid-template-columns: 1fr 1.25fr; gap: 24px; margin-bottom: 24px; }
+  .panel { background: var(--plate); border-radius: var(--radius-panel); padding: 28px; }
+  .panel h2 { font-size: 24px; letter-spacing: -0.015em; margin: 0 0 6px; }
+  .panel .sub { color: var(--ink-soft); margin: 0 0 20px; font-size: 15px; }
+  .kv { display: grid; grid-template-columns: max-content 1fr; gap: 10px 20px; margin: 0 0 22px; }
+  .kv dt { color: var(--ink-soft); font-size: 15px; }
+  .kv dd { margin: 0; font-family: var(--mono); font-size: 14px; word-break: break-all; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .soon { font-size: 14px; color: var(--ink-soft); margin: 14px 0 0; }
+  .empty { border: 1.5px dashed var(--rule); border-radius: 10px; padding: 18px; margin: 0 0 20px; color: var(--ink-soft); }
+
+  .pda-list { list-style: none; padding: 0; margin: 0; }
+  .pda-list li { padding: 14px 0; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; }
+  .pda-list li:first-child { border-top: 0; padding-top: 0; }
+  .pda-name { font-weight: 700; }
+  .pda-seeds { font-family: var(--mono); font-size: 13px; color: var(--ink-soft); grid-column: 1; }
+  .pda-addr { font-family: var(--mono); font-size: 13px; grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+
+  .admin { margin-bottom: 24px; }
+  .admin form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 16px; align-items: end; }
+  label { display: grid; gap: 6px; font-size: 15px; color: var(--ink-soft); }
+  input[type=number] { font: inherit; font-family: var(--mono); font-size: 15px; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--rule); background: #fff; color: var(--ink); width: 100%; }
+  input[type=number]:focus-visible { border-color: var(--brass); outline: none; box-shadow: 0 0 0 3px rgba(164,123,44,.25); }
+  .toggle { display: flex; align-items: center; gap: 10px; color: var(--ink); padding-bottom: 10px; }
+  .toggle input { width: 20px; height: 20px; accent-color: var(--alert); }
+
+  .log { list-style: none; margin: 0; padding: 0; }
+  .log li { padding: 12px 0; border-top: 1px solid var(--rule); display: flex; gap: 14px; align-items: baseline; flex-wrap: wrap; }
+  .log li:first-child { border-top: 0; }
+  .log time { font-family: var(--mono); font-size: 13px; color: var(--ink-soft); min-width: 64px; }
+  .log .ok { color: var(--patina); }
+  .log .err { color: var(--alert); }
+  .log a { font-family: var(--mono); font-size: 13px; }
+
+  .notice { border-radius: 10px; padding: 14px 18px; margin: 0 0 24px; background: #F5E9D3; color: #5A4316; display: none; }
+  .notice.show { display: block; }
+
+  footer { padding: 40px 0 56px; color: var(--ink-soft); font-size: 14px; }
+
+  @media (max-width: 1000px) { .facts { grid-template-columns: repeat(2, auto); } }
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 28px; padding-top: 8px; }
+    .dial { max-width: 360px; margin: 0 auto; }
+    .grid2 { grid-template-columns: 1fr; }
+    .admin form { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 520px) {
+    .wrap { padding: 0 16px; }
+    .panel { padding: 22px 18px; }
+    .pda-list li { grid-template-columns: 1fr; }
+    .pda-addr { grid-column: 1; grid-row: auto; }
+    .admin form { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dial.spin .rotor { animation: none; }
+    .dial .fill { transition: none; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#A47B2C"/><circle cx="16" cy="16" r="6" fill="#F2F3EE"/></svg>
+      NESS Vault
+    </div>
+    <span class="net">Solana devnet</span>
+    <span class="wallet-chip" id="walletChip" hidden></span>
+    <button class="primary" id="connectBtn">Подключить кошелёк</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="notice" id="notice" role="status"></p>
+
+  <section class="hero" aria-labelledby="title">
+    <svg class="dial" id="dial" viewBox="0 0 400 400" role="img" aria-labelledby="dialLabel">
+      <title id="dialLabel">Заполнение лимита депозитов</title>
+      <circle class="face" cx="200" cy="200" r="190"/>
+      <g class="rotor" id="ticks"></g>
+      <circle class="track" cx="200" cy="200" r="138"/>
+      <circle class="fill" id="arc" cx="200" cy="200" r="138" transform="rotate(-90 200 200)"/>
+      <circle class="hub" cx="200" cy="200" r="104"/>
+      <text class="big" x="200" y="196" id="tvl">—</text>
+      <text class="small" x="200" y="226" id="tvlUnit">NESS внесено</text>
+      <text class="small" x="200" y="248" id="tvlSub">загрузка из devnet</text>
+    </svg>
+
+    <div>
+      <h1 id="title">Vault для токена NESS</h1>
+      <p class="lede">Пользователи вносят NESS, получают share-токены как долю в vault, а vault размещает ликвидность в пуле Raydium. Сейчас готов каркас: настройки, позиции пользователей и share-токен.</p>
+      <dl class="facts">
+        <div><dt>Лимит депозитов</dt><dd id="factCap">—</dd></div>
+        <div><dt>Комиссия</dt><dd id="factFee">—</dd></div>
+        <div><dt>Статус</dt><dd id="factStatus">—</dd></div>
+        <div><dt>Share-токенов</dt><dd id="factShares">—</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <section class="panel" aria-labelledby="posTitle">
+      <h2 id="posTitle">Моя позиция</h2>
+      <p class="sub" id="posSub">Подключите кошелёк, чтобы увидеть свою позицию в vault.</p>
+      <div id="posBody"></div>
+      <div class="actions">
+        <button class="primary" id="openBtn" hidden>Открыть позицию</button>
+        <button class="ghost" id="closeBtn" hidden>Закрыть позицию</button>
+        <button class="ghost" disabled title="Появится на неделе 9">Внести NESS</button>
+        <button class="ghost" disabled title="Появится на неделе 10">Вывести</button>
+      </div>
+      <p class="soon">Депозит появится на неделе 9, вывод — на неделе 10.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="pdaTitle">
+      <h2 id="pdaTitle">Аккаунты vault</h2>
+      <p class="sub">Все адреса — PDA программы: их нельзя подделать, у них нет приватного ключа.</p>
+      <ul class="pda-list" id="pdaList"></ul>
+    </section>
+  </div>
+
+  <section class="panel admin" id="adminPanel" hidden aria-labelledby="adminTitle">
+    <h2 id="adminTitle">Настройки vault</h2>
+    <p class="sub">Вы admin этого vault. Изменения проверяются программой через <code>has_one = admin</code>.</p>
+    <form id="adminForm">
+      <label>Лимит депозитов, NESS<input type="number" id="inCap" min="0" step="1" inputmode="numeric"></label>
+      <label>Комиссия, bps (100 = 1%)<input type="number" id="inFee" min="0" max="1000" step="1" inputmode="numeric"></label>
+      <label class="toggle"><input type="checkbox" id="inPaused"> Приостановить vault</label>
+      <button class="primary" type="submit" id="saveBtn">Сохранить настройки</button>
+    </form>
+  </section>
+
+  <section class="panel" aria-labelledby="logTitle">
+    <h2 id="logTitle">Журнал</h2>
+    <p class="sub" id="logEmpty">Здесь появятся ваши транзакции со ссылками на Solana Explorer.</p>
+    <ul class="log" id="log"></ul>
+  </section>
+</main>
+
+<footer class="wrap">
+  AlmaU Solana, неделя 8 · программа
+  <a id="progLink" target="_blank" rel="noopener">CrnPgu9b…Bvne</a> ·
+  <a href="https://github.com/ness-tvl/almau-solana" target="_blank" rel="noopener">исходники на GitHub</a>
+</footer>
+
+<script src="vendor/web3.iife.min.js"></script>
+<script>
+(() => {
+  const { Connection, PublicKey, Transaction, TransactionInstruction, SystemProgram, clusterApiUrl } = solanaWeb3;
+
+  // ---- constants (from target/idl/week8_vault.json) ----
+  const PROGRAM_ID = new PublicKey("CrnPgu9bTk75BJTiPDJSG2qBnmSQwRTnJSrfy1KYBvne");
+  const UNDERLYING = new PublicKey("6YFZpZNubXndLAduv2uiPa3LCE3wdSRigtrcLGwojEyZ"); // Ness Coin (week 7)
+  const DISC = {
+    open_position: [135, 128, 47, 77, 15, 152, 240, 49],
+    close_position: [123, 134, 81, 0, 49, 68, 98, 98],
+    update_config: [29, 158, 252, 191, 10, 83, 219, 99],
+    VaultConfig: [99, 86, 43, 216, 184, 102, 119, 77],
+    UserPosition: [251, 248, 209, 245, 83, 234, 17, 27],
+  };
+  const ERRORS = {
+    6000: "Только admin vault может менять настройки.",
+    6001: "Комиссия не может быть больше 10% (1000 bps).",
+    6002: "Лимит не может быть меньше уже внесённых депозитов.",
+    6003: "Vault на паузе: новые позиции открыть нельзя.",
+    6004: "В позиции ещё есть share-токены, сначала выведите их.",
+    2001: "Подписавший кошелёк не является admin vault.",
+  };
+
+  const conn = new Connection(clusterApiUrl("devnet"), "confirmed");
+  const enc = new TextEncoder();
+  const seed = (s) => enc.encode(s);
+  const [VAULT] = PublicKey.findProgramAddressSync([seed("vault"), UNDERLYING.toBytes()], PROGRAM_ID);
+  const [SHARE_MINT] = PublicKey.findProgramAddressSync([seed("share"), VAULT.toBytes()], PROGRAM_ID);
+  const [VAULT_TOKENS] = PublicKey.findProgramAddressSync([seed("vault_tokens"), VAULT.toBytes()], PROGRAM_ID);
+  const positionPda = (user) => PublicKey.findProgramAddressSync([seed("user"), VAULT.toBytes(), user.toBytes()], PROGRAM_ID)[0];
+
+  const $ = (id) => document.getElementById(id);
+  const short = (k) => { const s = k.toString(); return s.slice(0, 4) + "…" + s.slice(-4); };
+  const addrUrl = (k) => `https://explorer.solana.com/address/${k}?cluster=devnet`;
+  const txUrl = (s) => `https://explorer.solana.com/tx/${s}?cluster=devnet`;
+  const fmt = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 4 });
+
+  let provider = null, user = null, decimals = 9, config = null;
+
+  // ---- borsh decoding ----
+  const eqDisc = (data, d) => d.every((b, i) => data[i] === b);
+  function decodeConfig(data) {
+    if (!eqDisc(data, DISC.VaultConfig)) throw new Error("not a VaultConfig");
+    const v = new DataView(data.buffer, data.byteOffset, data.byteLength);
+    let o = 8;
+    const pk = () => { const k = new PublicKey(data.slice(o, o + 32)); o += 32; return k; };
+    const u64 = () => { const x = v.getBigUint64(o, true); o += 8; return x; };
+    const r = { admin: pk(), underlyingMint: pk(), shareMint: pk(), vaultTokenAccount: pk(), tokenProgram: pk() };
+    r.depositCap = u64(); r.totalDeposited = u64(); r.totalShares = u64();
+    r.feeBps = v.getUint16(o, true); o += 2;
+    r.paused = data[o] === 1;
+    return r;
+  }
+  function decodePosition(data) {
+    if (!eqDisc(data, DISC.UserPosition)) throw new Error("not a UserPosition");
+    const v = new DataView(data.buffer, data.byteOffset, data.byteLength);
+    return {
+      owner: new PublicKey(data.slice(8, 40)),
+      deposited: v.getBigUint64(72, true),
+      shares: v.getBigUint64(80, true),
+      createdAt: Number(v.getBigInt64(88, true)),
+    };
+  }
+  const toUi = (raw) => Number(raw) / 10 ** decimals;
+
+  // ---- UI: dial ----
+  (function drawTicks() {
+    const g = $("ticks");
+    for (let i = 0; i < 60; i++) {
+      const a = (i * 6 - 90) * Math.PI / 180, major = i % 5 === 0;
+      const r1 = 186, r2 = major ? 162 : 172;
+      const l = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      l.setAttribute("x1", 200 + r1 * Math.cos(a)); l.setAttribute("y1", 200 + r1 * Math.sin(a));
+      l.setAttribute("x2", 200 + r2 * Math.cos(a)); l.setAttribute("y2", 200 + r2 * Math.sin(a));
+      l.setAttribute("class", major ? "tick major" : "tick");
+      g.appendChild(l);
+    }
+  })();
+  const C = 2 * Math.PI * 138;
+  $("arc").style.strokeDasharray = C;
+  $("arc").style.strokeDashoffset = C;
+
+  function setDial(deposited, cap) {
+    const ratio = cap > 0n ? Math.min(1, Number(deposited) / Number(cap)) : 0;
+    $("arc").style.strokeDashoffset = C * (1 - Math.max(ratio, 0.004));
+    const num = fmt.format(toUi(deposited));
+    $("tvl").textContent = num;
+    $("tvl").style.fontSize = `${Math.min(48, Math.floor(300 / Math.max(num.length, 1)))}px`;
+    $("tvlSub").textContent = `из ${fmt.format(toUi(cap))} · ${(ratio * 100).toFixed(1)}%`;
+  }
+
+  function notice(msg) { const n = $("notice"); n.textContent = msg || ""; n.classList.toggle("show", !!msg); }
+
+  function log(text, sig, isErr) {
+    $("logEmpty").hidden = true;
+    const li = document.createElement("li");
+    const t = document.createElement("time");
+    t.textContent = new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    const s = document.createElement("span");
+    s.className = isErr ? "err" : "ok";
+    s.textContent = text;
+    li.append(t, s);
+    if (sig) { const a = document.createElement("a"); a.href = txUrl(sig); a.target = "_blank"; a.rel = "noopener"; a.textContent = short(sig) + " в Explorer"; li.append(a); }
+    $("log").prepend(li);
+  }
+
+  function renderPdas() {
+    const items = [
+      ["Настройки vault", '["vault", mint NESS]', VAULT],
+      ["Share-токен (mint)", '["share", vault]', SHARE_MINT],
+      ["Хранилище NESS", '["vault_tokens", vault]', VAULT_TOKENS],
+      ["Underlying-токен NESS", "Token-2022, неделя 7", UNDERLYING],
+    ];
+    if (user) items.splice(3, 0, ["Моя позиция", '["user", vault, wallet]', positionPda(user)]);
+    $("pdaList").innerHTML = "";
+    for (const [name, seeds, key] of items) {
+      const li = document.createElement("li");
+      li.innerHTML = `<span class="pda-name"></span><span class="pda-seeds"></span><a class="pda-addr" target="_blank" rel="noopener"></a>`;
+      li.children[0].textContent = name;
+      li.children[1].textContent = seeds;
+      li.children[2].textContent = short(key);
+      li.children[2].href = addrUrl(key);
+      li.children[2].title = key.toString();
+      $("pdaList").appendChild(li);
+    }
+  }
+
+  // ---- data ----
+  async function loadVault() {
+    const [mintInfo, vaultInfo, shareInfo] = await Promise.all([
+      conn.getParsedAccountInfo(UNDERLYING),
+      conn.getAccountInfo(VAULT),
+      conn.getParsedAccountInfo(SHARE_MINT),
+    ]);
+    decimals = mintInfo.value?.data?.parsed?.info?.decimals ?? 9;
+    if (!vaultInfo) { notice("Vault для NESS ещё не создан в devnet. Запустите: npx ts-node client/client.ts init"); return; }
+    config = decodeConfig(vaultInfo.data);
+    setDial(config.totalDeposited, config.depositCap);
+    $("factCap").textContent = `${fmt.format(toUi(config.depositCap))} NESS`;
+    $("factFee").textContent = `${config.feeBps / 100}%`;
+    $("factStatus").textContent = config.paused ? "На паузе" : "Открыт";
+    $("factStatus").className = config.paused ? "status-paused" : "status-open";
+    const share = shareInfo.value?.data?.parsed?.info;
+    $("factShares").textContent = share ? fmt.format(Number(share.supply) / 10 ** share.decimals) : "—";
+  }
+
+  async function loadUser() {
+    renderPdas();
+    const admin = !!(user && config && config.admin.equals(user));
+    $("adminPanel").hidden = !admin;
+    if (admin) { $("inCap").value = toUi(config.depositCap); $("inFee").value = config.feeBps; $("inPaused").checked = config.paused; }
+    if (!user) return;
+
+    const [posInfo, sol, tokens] = await Promise.all([
+      conn.getAccountInfo(positionPda(user)),
+      conn.getBalance(user),
+      conn.getParsedTokenAccountsByOwner(user, { mint: UNDERLYING }).catch(() => ({ value: [] })),
+    ]);
+    const ness = tokens.value.reduce((s, t) => s + (t.account.data.parsed.info.tokenAmount.uiAmount || 0), 0);
+    $("posSub").textContent = `Кошелёк ${short(user)}: ${fmt.format(sol / 1e9)} SOL, ${fmt.format(ness)} NESS.`;
+    const body = $("posBody");
+    body.innerHTML = "";
+    if (posInfo) {
+      const p = decodePosition(posInfo.data);
+      const dl = document.createElement("dl"); dl.className = "kv";
+      const rows = [
+        ["Внесено", `${fmt.format(toUi(p.deposited))} NESS`],
+        ["Share-токены", fmt.format(toUi(p.shares))],
+        ["Доля в vault", config && config.totalShares > 0n ? `${(Number(p.shares) / Number(config.totalShares) * 100).toFixed(2)}%` : "0%"],
+        ["Открыта", new Date(p.createdAt * 1000).toLocaleString("ru-RU")],
+      ];
+      for (const [k, v] of rows) { const dt = document.createElement("dt"); dt.textContent = k; const dd = document.createElement("dd"); dd.textContent = v; dl.append(dt, dd); }
+      body.appendChild(dl);
+      $("openBtn").hidden = true; $("closeBtn").hidden = false; $("closeBtn").disabled = p.shares > 0n;
+    } else {
+      const e = document.createElement("p"); e.className = "empty";
+      e.textContent = sol === 0
+        ? "У кошелька нет SOL в devnet. Пополните его на faucet.solana.com, затем откройте позицию."
+        : "Позиции пока нет. Откройте её: программа создаст для вашего кошелька отдельный PDA.";
+      body.appendChild(e);
+      $("openBtn").hidden = false; $("closeBtn").hidden = true;
+      $("openBtn").disabled = !config || config.paused || sol === 0;
+    }
+  }
+
+  async function refresh() {
+    try { await loadVault(); await loadUser(); }
+    catch (e) { console.error(e); notice("Не удалось прочитать данные из devnet. Проверьте интернет и обновите страницу."); }
+  }
+
+  // ---- wallet ----
+  function detectProvider() {
+    if (window.phantom?.solana?.isPhantom) return window.phantom.solana;
+    if (window.solflare?.isSolflare) return window.solflare;
+    if (window.backpack?.isBackpack) return window.backpack;
+    if (window.solana) return window.solana;
+    return null;
+  }
+
+  async function connect() {
+    provider = detectProvider();
+    if (!provider) { notice("Кошелёк не найден. Установите Phantom (phantom.com) и обновите страницу."); return; }
+    try {
+      const res = await provider.connect();
+      user = new PublicKey((res?.publicKey ?? provider.publicKey).toString());
+      $("walletChip").textContent = short(user); $("walletChip").hidden = false;
+      $("connectBtn").textContent = "Отключить";
+      $("dial").classList.remove("spin"); void $("dial").getBBox(); $("dial").classList.add("spin");
+      provider.on?.("accountChanged", (pk) => { user = pk ? new PublicKey(pk.toString()) : null; refresh(); });
+      notice("");
+      await refresh();
+    } catch (e) { notice("Подключение отменено в кошельке."); }
+  }
+
+  async function disconnect() {
+    try { await provider?.disconnect(); } catch {}
+    user = null; provider = null;
+    $("walletChip").hidden = true; $("connectBtn").textContent = "Подключить кошелёк";
+    $("posSub").textContent = "Подключите кошелёк, чтобы увидеть свою позицию в vault.";
+    $("posBody").innerHTML = ""; $("openBtn").hidden = true; $("closeBtn").hidden = true;
+    await loadUser();
+  }
+
+  function explainError(e) {
+    const text = [e?.message, ...(e?.logs || [])].join(" ");
+    const hex = text.match(/custom program error: 0x([0-9a-f]+)/i);
+    if (hex) { const code = parseInt(hex[1], 16); if (ERRORS[code]) return ERRORS[code]; return `Программа вернула ошибку ${code}.`; }
+    if (/User rejected|rejected the request/i.test(text)) return "Транзакция отклонена в кошельке.";
+    if (/insufficient|0x1\b|Attempt to debit/i.test(text)) return "Не хватает SOL на комиссию и ренту. Пополните кошелёк на faucet.solana.com.";
+    return e?.message || "Неизвестная ошибка.";
+  }
+
+  // Poll instead of websocket subscription: works behind proxies and firewalls
+  async function waitForConfirmation(sig, lastValidBlockHeight) {
+    for (let i = 0; i < 60; i++) {
+      const { value } = await conn.getSignatureStatuses([sig]);
+      const st = value[0];
+      if (st?.err) {
+        const code = st.err?.InstructionError?.[1]?.Custom;
+        throw new Error(code !== undefined ? `custom program error: 0x${code.toString(16)}` : `Транзакция не прошла: ${JSON.stringify(st.err)}`);
+      }
+      if (st && (st.confirmationStatus === "confirmed" || st.confirmationStatus === "finalized")) return;
+      if (i % 5 === 4 && (await conn.getBlockHeight()) > lastValidBlockHeight) throw new Error("Транзакция не попала в блок вовремя, попробуйте ещё раз.");
+      await new Promise((r) => setTimeout(r, 1000));
+    }
+    throw new Error("Подтверждение заняло больше минуты. Проверьте транзакцию в Explorer.");
+  }
+
+  async function send(label, ix) {
+    const tx = new Transaction().add(ix);
+    tx.feePayer = user;
+    const { blockhash, lastValidBlockHeight } = await conn.getLatestBlockhash();
+    tx.recentBlockhash = blockhash;
+    try {
+      const signed = await provider.signTransaction(tx);
+      const sig = await conn.sendRawTransaction(signed.serialize());
+      await waitForConfirmation(sig, lastValidBlockHeight);
+      log(label, sig);
+      await refresh();
+    } catch (e) {
+      console.error(e);
+      log(`${label}: ${explainError(e)}`, null, true);
+    }
+  }
+
+  // ---- instructions ----
+  const ixOpen = () => new TransactionInstruction({
+    programId: PROGRAM_ID,
+    keys: [
+      { pubkey: user, isSigner: true, isWritable: true },
+      { pubkey: VAULT, isSigner: false, isWritable: false },
+      { pubkey: positionPda(user), isSigner: false, isWritable: true },
+      { pubkey: SystemProgram.programId, isSigner: false, isWritable: false },
+    ],
+    data: Uint8Array.from(DISC.open_position),
+  });
+  const ixClose = () => new TransactionInstruction({
+    programId: PROGRAM_ID,
+    keys: [
+      { pubkey: user, isSigner: true, isWritable: true },
+      { pubkey: VAULT, isSigner: false, isWritable: false },
+      { pubkey: positionPda(user), isSigner: false, isWritable: true },
+    ],
+    data: Uint8Array.from(DISC.close_position),
+  });
+  function ixUpdate(capRaw, feeBps, paused) {
+    const data = new Uint8Array(8 + 9 + 3 + 2); let o = 0;
+    data.set(DISC.update_config, o); o += 8;
+    const v = new DataView(data.buffer);
+    if (capRaw === null) data[o++] = 0; else { data[o++] = 1; v.setBigUint64(o, capRaw, true); o += 8; }
+    if (feeBps === null) data[o++] = 0; else { data[o++] = 1; v.setUint16(o, feeBps, true); o += 2; }
+    if (paused === null) data[o++] = 0; else { data[o++] = 1; data[o++] = paused ? 1 : 0; }
+    return new TransactionInstruction({
+      programId: PROGRAM_ID,
+      keys: [
+        { pubkey: user, isSigner: true, isWritable: false },
+        { pubkey: VAULT, isSigner: false, isWritable: true },
+      ],
+      data: data.slice(0, o),
+    });
+  }
+
+  // ---- events ----
+  $("connectBtn").addEventListener("click", () => (user ? disconnect() : connect()));
+  $("openBtn").addEventListener("click", async () => { $("openBtn").disabled = true; await send("Позиция открыта", ixOpen()); });
+  $("closeBtn").addEventListener("click", async () => { $("closeBtn").disabled = true; await send("Позиция закрыта, рента возвращена", ixClose()); });
+  $("adminForm").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const capTokens = $("inCap").value.trim(), fee = $("inFee").value.trim();
+    if (!/^\d+$/.test(capTokens) || !/^\d+$/.test(fee)) { log("Настройки: укажите целые числа для лимита и комиссии", null, true); return; }
+    const capRaw = BigInt(capTokens) * 10n ** BigInt(decimals);
+    const newFee = Number(fee), paused = $("inPaused").checked;
+    $("saveBtn").disabled = true;
+    await send(
+      "Настройки сохранены",
+      ixUpdate(capRaw === config.depositCap ? null : capRaw, newFee === config.feeBps ? null : newFee, paused === config.paused ? null : paused)
+    );
+    $("saveBtn").disabled = false;
+  });
+
+  $("progLink").href = addrUrl(PROGRAM_ID);
+  renderPdas();
+  refresh().then(() => $("dial").classList.add("spin"));
+})();
+</script>
+</body>
+</html>

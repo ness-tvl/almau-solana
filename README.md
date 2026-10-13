@@ -17,7 +17,11 @@
 | 5 | Anchor: Counter + client | [`week5-counter`](week5-counter) | [`Ahb8ixuU…aXqw`](https://explorer.solana.com/address/Ahb8ixuUdBVmNZDc8hpbwcxRrro2Jmj9cFgMKAkzaXqw?cluster=devnet), count 0→1→2→1 |
 | 6 | Accounts, PDA: on-chain профиль | [`week6-profile`](week6-profile) | [`T5HVprUq…NKz`](https://explorer.solana.com/address/T5HVprUq7anMnSP3QuX1jJakU3mmVd4g472YD5DkNKz?cluster=devnet), create / update / delete |
 | 7 | SPL Token-2022 + Metadata | [`week7-token`](week7-token) | токен **Ness Coin (NESS)** [`6YFZpZNu…jEyZ`](https://explorer.solana.com/address/6YFZpZNubXndLAduv2uiPa3LCE3wdSRigtrcLGwojEyZ?cluster=devnet) |
-| 8 | BUILD SPRINT: каркас Liquidity Vault | [`week8-vault`](week8-vault) | [`CrnPgu9b…Bvne`](https://explorer.solana.com/address/CrnPgu9bTk75BJTiPDJSG2qBnmSQwRTnJSrfy1KYBvne?cluster=devnet): VaultConfig, share mint, UserPosition |
+| 8 | BUILD SPRINT: каркас Liquidity Vault | [`week8-vault`](week8-vault) | [`CrnPgu9b…Bvne`](https://explorer.solana.com/address/CrnPgu9bTk75BJTiPDJSG2qBnmSQwRTnJSrfy1KYBvne?cluster=devnet): VaultConfig, share mint, UserPosition + [веб-интерфейс](https://ness-tvl.github.io/almau-solana/week8-vault/app/) |
+
+## Сайт vault (неделя 8)
+
+**https://ness-tvl.github.io/almau-solana/week8-vault/app/**: подключение кошелька Phantom, состояние vault из devnet, открытие и закрытие позиции, админ-настройки. Исходник и описание: [`week8-vault/app`](week8-vault/app).
 
 ## Доказательства, что всё работает
 

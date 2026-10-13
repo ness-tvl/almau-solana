@@ -38,6 +38,9 @@
 
 Ошибки: `Unauthorized`, `FeeTooHigh`, `CapBelowDeposits`, `VaultPaused`, `PositionNotEmpty`.
 
+## Веб-интерфейс
+[`app/`](app): dApp с подключением кошелька, онлайн на **https://ness-tvl.github.io/almau-solana/week8-vault/app/**. Читает vault из devnet, открывает и закрывает позицию, admin меняет настройки. Подробнее в [`app/README.md`](app/README.md).
+
 ## Запуск
 
 ```bash
