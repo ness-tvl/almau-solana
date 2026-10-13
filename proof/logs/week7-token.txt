@@ -1,0 +1,26 @@
+ness@guilDness:/mnt/c/Users/ness/week7-token$ grep -n 'name: "\|symbol: "' token.ts
+57:    name: "Ness Coin",
+58:    symbol: "NESS",
+ness@guilDness:/mnt/c/Users/ness/week7-token$ npx ts-node token.ts
+Payer: 3YTdTiXjtaU92jmA3YSNwdtaEx9GzbwNuNgTegoNAhmA
+
+[1] Mint created: 6YFZpZNubXndLAduv2uiPa3LCE3wdSRigtrcLGwojEyZ
+    tx: https://explorer.solana.com/tx/B5t3gQxU1iCXDZ4eboWZZRww6gKcAwiApm3cdzxzWJcKwKc9uhhcNFvvaExutW5qCMsJtKzXf7XoWeVN2dvB19M?cluster=devnet
+
+[2] Minted 1000 NESS to 9V22GcNo81eziYzHLyZTSLVMMYvFf3RCkQNiegi9kXPB
+    tx: https://explorer.solana.com/tx/5vcX7y37ggwif3WBoPyRgRU2BFQLQ61ZmaCP5KMRSymfqxbrYKxgi8nTNL7TcArBpyEdFdrJJk9n3YbH4EGccvX4?cluster=devnet
+
+[3] Transferred 100 NESS to 5idVWYeSbeMuYSwNf1yH3t4FvAg4xURC4Q3U4o1BxZDb
+    tx: https://explorer.solana.com/tx/5o4MUyJGTdsYbcfDxAU2M5A9mPUgNMnEDaQNxTXwj8taJSpvS8GmtQYRUzD4qvjzSVhLRkPQCYW3aWLyU7LhP6sw?cluster=devnet
+
+[4] Balances:
+    sender:    900
+    recipient: 100
+
+[5] On-chain metadata:
+    name:   Ness Coin
+    symbol: NESS
+    uri:    https://raw.githubusercontent.com/solana-developers/opos-asset/main/assets/DeveloperPortal/metadata.json
+    extra:  [ [ 'course', 'AlmaU Solana Week 7' ] ]
+
+Mint in Explorer: https://explorer.solana.com/address/6YFZpZNubXndLAduv2uiPa3LCE3wdSRigtrcLGwojEyZ?cluster=devnet

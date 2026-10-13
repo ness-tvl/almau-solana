@@ -1,0 +1,25 @@
+# dependencies
+node_modules/
+
+# Rust / Anchor build output (keep generated IDL and TS types, clients import them)
+target/*
+!target/idl/
+!target/types/
+**/target/*
+!**/target/idl/
+!**/target/types/
+.anchor/
+test-ledger/
+
+# keys and secrets: never commit
+*-keypair.json
+id.json
+week4.json
+friend.json
+.env
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+*.log

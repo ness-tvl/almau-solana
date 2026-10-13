@@ -1,0 +1,105 @@
+ness@guilDness:/mnt/c/Users/ness/week6-profile$ npx ts-node client/client.ts create "ness" "AlmaU student, building on Solana"
+Wallet:      3YTdTiXjtaU92jmA3YSNwdtaEx9GzbwNuNgTegoNAhmA
+Profile PDA: GFVtwp9X4QHPScqnWQocbo4ZYqUjLYkwKC4idBaxGQyz (bump 255)
+
+create_profile: https://explorer.solana.com/tx/4zc1JyvxKjCAkU7qvSKjhq8cho9Ey2etCHWUi6oYoqTcz3jFXAbLJpFJs4uhdpzQKqwxrLTCajPZZTApcqz3J6sT?cluster=devnet
+
+On-chain profile:
+  owner:      3YTdTiXjtaU92jmA3YSNwdtaEx9GzbwNuNgTegoNAhmA
+  username:   ness
+  bio:        AlmaU student, building on Solana
+  created_at: 2026-10-13T21:36:49.000Z
+  updated_at: 2026-10-13T21:36:49.000Z
+
+Explorer: https://explorer.solana.com/address/GFVtwp9X4QHPScqnWQocbo4ZYqUjLYkwKC4idBaxGQyz?cluster=devnet
+ness@guilDness:/mnt/c/Users/ness/week6-profile$ npx ts-node client/client.ts show
+Wallet:      3YTdTiXjtaU92jmA3YSNwdtaEx9GzbwNuNgTegoNAhmA
+Profile PDA: GFVtwp9X4QHPScqnWQocbo4ZYqUjLYkwKC4idBaxGQyz (bump 255)
+
+On-chain profile:
+  owner:      3YTdTiXjtaU92jmA3YSNwdtaEx9GzbwNuNgTegoNAhmA
+  username:   ness
+  bio:        AlmaU student, building on Solana
+  created_at: 2026-10-13T21:36:49.000Z
+  updated_at: 2026-10-13T21:36:49.000Z
+
+Explorer: https://explorer.solana.com/address/GFVtwp9X4QHPScqnWQocbo4ZYqUjLYkwKC4idBaxGQyz?cluster=devnet
+ness@guilDness:/mnt/c/Users/ness/week6-profile$ npx ts-node client/client.ts create "ness2" "second try"
+Wallet:      3YTdTiXjtaU92jmA3YSNwdtaEx9GzbwNuNgTegoNAhmA
+Profile PDA: GFVtwp9X4QHPScqnWQocbo4ZYqUjLYkwKC4idBaxGQyz (bump 255)
+SendTransactionError: Simulation failed.
+Message: Transaction simulation failed: Error processing Instruction 0: custom program error: 0x0.
+Logs:
+[
+  "Program T5HVprUq7anMnSP3QuX1jJakU3mmVd4g472YD5DkNKz invoke [1]",
+  "Program log: Instruction: CreateProfile",
+  "Program 11111111111111111111111111111111 invoke [2]",
+  "Allocate: account Address { address: GFVtwp9X4QHPScqnWQocbo4ZYqUjLYkwKC4idBaxGQyz, base: None } already in use",
+  "Program 11111111111111111111111111111111 failed: custom program error: 0x0",
+  "Program T5HVprUq7anMnSP3QuX1jJakU3mmVd4g472YD5DkNKz consumed 5073 of 200000 compute units",
+  "Program T5HVprUq7anMnSP3QuX1jJakU3mmVd4g472YD5DkNKz failed: custom program error: 0x0"
+].
+Catch the `SendTransactionError` and call `getLogs()` on it for full details.
+    at Connection.sendEncodedTransaction (/mnt/c/Users/ness/week6-profile/node_modules/@solana/web3.js/src/connection.ts:6087:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async Connection.sendRawTransaction (/mnt/c/Users/ness/week6-profile/node_modules/@solana/web3.js/src/connection.ts:6043:20)
+    at async sendAndConfirmRawTransaction (/mnt/c/Users/ness/week6-profile/node_modules/@anchor-lang/core/src/provider.ts:420:25)
+    at async AnchorProvider.sendAndConfirm (/mnt/c/Users/ness/week6-profile/node_modules/@anchor-lang/core/src/provider.ts:173:14)
+    at async MethodsBuilder.rpc [as _rpcFn] (/mnt/c/Users/ness/week6-profile/node_modules/@anchor-lang/core/src/program/namespace/rpc.ts:29:16)
+    at async main (/mnt/c/Users/ness/week6-profile/client/client.ts:46:19) {
+  signature: '',
+  transactionMessage: 'Transaction simulation failed: Error processing Instruction 0: custom program error: 0x0',
+  transactionLogs: [
+    'Program T5HVprUq7anMnSP3QuX1jJakU3mmVd4g472YD5DkNKz invoke [1]',
+    'Program log: Instruction: CreateProfile',
+    'Program 11111111111111111111111111111111 invoke [2]',
+    'Allocate: account Address { address: GFVtwp9X4QHPScqnWQocbo4ZYqUjLYkwKC4idBaxGQyz, base: None } already in use',
+    'Program 11111111111111111111111111111111 failed: custom program error: 0x0',
+    'Program T5HVprUq7anMnSP3QuX1jJakU3mmVd4g472YD5DkNKz consumed 5073 of 200000 compute units',
+    'Program T5HVprUq7anMnSP3QuX1jJakU3mmVd4g472YD5DkNKz failed: custom program error: 0x0'
+  ],
+  programErrorStack: ProgramErrorStack {
+    stack: [
+      [PublicKey [PublicKey(T5HVprUq7anMnSP3QuX1jJakU3mmVd4g472YD5DkNKz)]],
+      [PublicKey [PublicKey(11111111111111111111111111111111)]]
+    ]
+  }
+}
+ness@guilDness:/mnt/c/Users/ness/week6-profile$ npx ts-node client/client.ts update "ness_dev" "Rust & Anchor learner, Week 6 PDA profile"
+Wallet:      3YTdTiXjtaU92jmA3YSNwdtaEx9GzbwNuNgTegoNAhmA
+Profile PDA: GFVtwp9X4QHPScqnWQocbo4ZYqUjLYkwKC4idBaxGQyz (bump 255)
+
+update_profile: https://explorer.solana.com/tx/39Xy1AWagNiNqAXcq2jpSVXBS63hjQD3dw4wc1GV9GzhzyNcqjFmYJBCZvmELioBsE8S61SaC5kprqgZwNjpBHyQ?cluster=devnet
+
+On-chain profile:
+  owner:      3YTdTiXjtaU92jmA3YSNwdtaEx9GzbwNuNgTegoNAhmA
+  username:   ness_dev
+  bio:        Rust & Anchor learner, Week 6 PDA profile
+  created_at: 2026-10-13T21:36:49.000Z
+  updated_at: 2026-10-13T21:37:44.000Z
+
+Explorer: https://explorer.solana.com/address/GFVtwp9X4QHPScqnWQocbo4ZYqUjLYkwKC4idBaxGQyz?cluster=devnet
+ness@guilDness:/mnt/c/Users/ness/week6-profile$ npx ts-node client/client.ts show
+Wallet:      3YTdTiXjtaU92jmA3YSNwdtaEx9GzbwNuNgTegoNAhmA
+Profile PDA: GFVtwp9X4QHPScqnWQocbo4ZYqUjLYkwKC4idBaxGQyz (bump 255)
+
+On-chain profile:
+  owner:      3YTdTiXjtaU92jmA3YSNwdtaEx9GzbwNuNgTegoNAhmA
+  username:   ness_dev
+  bio:        Rust & Anchor learner, Week 6 PDA profile
+  created_at: 2026-10-13T21:36:49.000Z
+  updated_at: 2026-10-13T21:37:44.000Z
+
+Explorer: https://explorer.solana.com/address/GFVtwp9X4QHPScqnWQocbo4ZYqUjLYkwKC4idBaxGQyz?cluster=devnet
+ness@guilDness:/mnt/c/Users/ness/week6-profile$ npx ts-node client/client.ts delete
+Wallet:      3YTdTiXjtaU92jmA3YSNwdtaEx9GzbwNuNgTegoNAhmA
+Profile PDA: GFVtwp9X4QHPScqnWQocbo4ZYqUjLYkwKC4idBaxGQyz (bump 255)
+
+delete_profile: https://explorer.solana.com/tx/2HNNF5YJzwNg18BExudQ8EoWUPpnqM7rNDWmP3GpknLsrFwhL8E1edc3vAgq27BHnbm7RrB2NuSRN4uRfe2YLmvD?cluster=devnet
+PDA exists after delete: false
+ness@guilDness:/mnt/c/Users/ness/week6-profile$ npx ts-node client/client.ts show
+Wallet:      3YTdTiXjtaU92jmA3YSNwdtaEx9GzbwNuNgTegoNAhmA
+Profile PDA: GFVtwp9X4QHPScqnWQocbo4ZYqUjLYkwKC4idBaxGQyz (bump 255)
+
+No profile yet. Run: create <username> <bio>
+ness@guilDness:/mnt/c/Users/ness/week6-profile$

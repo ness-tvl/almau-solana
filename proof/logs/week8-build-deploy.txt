@@ -1,0 +1,47 @@
+ness@guilDness:/mnt/c/Users/ness/week2-detective$ solana balance
+bash /mnt/c/Users/ness/solana-weeks-4-7/setup-anchor.sh week8-vault
+cd /mnt/c/Users/ness/week8-vault
+anchor keys sync
+anchor build
+anchor deploy --provider.cluster devnet
+3.309581086 SOL
+   ... (13 lines of compiler / git output omitted)
+Initialized empty Git repository in /mnt/c/Users/ness/week8-vault/.git/
+week8-vault initialized
+--- Anchor.toml [provider]:
+[programs.devnet]
+week8_vault = "CrnPgu9bTk75BJTiPDJSG2qBnmSQwRTnJSrfy1KYBvne"
+
+[provider]
+cluster = "devnet"
+wallet = "~/.config/solana/week4.json"
+OK: /mnt/c/Users/ness/week8-vault готов
+Syncing program ids for the configured cluster (devnet)
+
+Found incorrect program id declaration in "/mnt/c/Users/ness/week8-vault/programs/week8-vault/src/lib.rs"
+Updated to CrnPgu9bTk75BJTiPDJSG2qBnmSQwRTnJSrfy1KYBvne
+
+All program id declarations are synced.
+Please rebuild the program to update the generated artifacts.
+   ... (149 lines of compiler / git output omitted)
+    Finished `release` profile [optimized] target(s) in 1m 28s
+   ... (201 lines of compiler / git output omitted)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3m 15s
+     Running unittests src/lib.rs (/mnt/c/Users/ness/week8-vault/target/debug/deps/week8_vault-a3a8c45b9a6981ed)
+Warning: 'anchor deploy' is deprecated. Use 'anchor program deploy' instead.
+Deploying cluster: https://api.devnet.solana.com
+Upgrade authority: /home/ness/.config/solana/week4.json
+Deploying program "week8_vault"...
+Program path: /mnt/c/Users/ness/week8-vault/target/deploy/week8_vault.so...
+Program ID: CrnPgu9bTk75BJTiPDJSG2qBnmSQwRTnJSrfy1KYBvne
+
+Writing metadata account...
+ ├─ metadata: BLLrWZUvxEuN6sudevYv5ngLGZm8GnoPrZNyhfGyJtQ8
+ ├─ program: CrnPgu9bTk75BJTiPDJSG2qBnmSQwRTnJSrfy1KYBvne
+ └─ seed: idl
+
+[Success] Operation executed successfully
+IDL initialized.
+✓ Idl metadata created/updated
+Deploy success
+ness@guilDness:/mnt/c/Users/ness/week8-vault$

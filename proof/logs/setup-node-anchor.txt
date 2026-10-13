@@ -1,0 +1,81 @@
+ness@guilDness:/mnt/c/Users/ness/week4-solana-program$ which node npm
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
+source ~/.bashrc
+nvm install 22
+which node npm
+node --version
+/mnt/c/Program Files/nodejs//npm
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+100  16631 100  16631   0      0  49579      0                              0
+=> Downloading nvm from git to '/home/ness/.nvm'
+=> Cloning into '/home/ness/.nvm'...
+remote: Enumerating objects: 498, done.
+remote: Counting objects: 100% (498/498), done.
+remote: Compressing objects: 100% (422/422), done.
+remote: Total 498 (delta 68), reused 250 (delta 50), pack-reused 0 (from 0)
+Receiving objects: 100% (498/498), 524.14 KiB | 1.87 MiB/s, done.
+Resolving deltas: 100% (68/68), done.
+* (HEAD detached at FETCH_HEAD)
+  master
+=> Compressing and cleaning up git repository
+
+=> Appending nvm source string to /home/ness/.bashrc
+=> Appending bash_completion source string to /home/ness/.bashrc
+=> You currently have modules installed globally with `npm`. These will no
+=> longer be linked to the active version of Node when you install a new node
+=> with `nvm`; and they may (depending on how you construct your `$PATH`)
+=> override the binaries of modules installed with `nvm`:
+
+C:\Users\ness\AppData\Roaming\npm
+├── @anthropic-ai/claude-code@2.1.258
+├── firebase-tools@15.33.0
+└── pnpm@10.26.1
+=> If you wish to uninstall them at a later point (or re-install them under your
+=> `nvm` node installs), you can remove them from the system Node as follows:
+
+     $ nvm use system
+     $ npm uninstall -g a_module
+
+=> Close and reopen your terminal to start using nvm or run the following to use it now:
+
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+Downloading and installing node v22.23.3...
+Downloading https://nodejs.org/dist/v22.23.3/node-v22.23.3-linux-x64.tar.xz...
+########################################################################################################################################################### 100.0%
+Computing checksum with sha256sum
+Checksums matched!
+Now using node v22.23.3 (npm v10.9.9)
+Creating default alias: default -> 22 (-> v22.23.3)
+/home/ness/.nvm/versions/node/v22.23.3/bin/node
+/home/ness/.nvm/versions/node/v22.23.3/bin/npm
+v22.23.3
+ess@guilDness:/mnt/c/Users/ness/week4-solana-program$ cd ~
+cargo install --git https://github.com/solana-foundation/anchor avm --force
+avm install 1.2.1
+avm use 1.2.1
+anchor --version
+    Updating git repository `https://github.com/solana-foundation/anchor`
+  Installing avm v1.2.1 (https://github.com/solana-foundation/anchor#2e78e39d)
+    Updating crates.io index
+     Locking 280 packages to highest compatible versions
+      Adding cargo_toml v0.22.3 (available: v1.0.1)
+      Adding dirs v4.0.0 (available: v7.0.0)
+      Adding generic-array v0.14.7 (available: v0.14.9)
+      Adding sha2 v0.10.9 (available: v0.11.1)
+      Adding sigstore-verify v0.11.0 (available: v0.15.0)
+      Adding toml v0.7.8 (available: v1.1.8+spec-1.1.0)
+   ... (166 lines of compiler / git output omitted)
+warning: profile package spec `anchor-cli` in profile `release` did not match any packages
+   ... (195 lines of compiler / git output omitted)
+    Finished `release` profile [optimized] target(s) in 2m 07s
+  Installing /home/ness/.cargo/bin/avm
+   Installed package `avm v1.2.1 (https://github.com/solana-foundation/anchor#2e78e39d)` (executable `avm`)
+The latest cargo build-sbf platform-tools (v1.58) is not installed. Run `cargo build-sbf --tools-version v1.58 --install-only` to install it.
+Now using anchor version 1.2.1.
+Now using anchor version 1.2.1.
+  ✨ 4.1.2 initialized
+anchor-cli 1.2.1
+ness@guilDness:~$

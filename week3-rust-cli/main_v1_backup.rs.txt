@@ -1,0 +1,22 @@
+use std::io;
+
+fn main() {
+    println!("=== Solana Transaction Calculator ===");
+    println!("Введите сумму SOL:");
+
+    let mut input = String::new();
+
+    io::stdin()
+        .read_line(&mut input)
+        .expect("Не удалось прочитать ввод");
+
+    let sol: f64 = input.trim().parse()
+        .expect("Введите число");
+
+    if sol > 0.0 {
+        println!("Сумма: {} SOL", sol);
+        println!("В лампортах: {}", (sol * 1_000_000_000.0) as u64);
+    } else {
+        println!("Сумма должна быть больше нуля");
+    }
+}

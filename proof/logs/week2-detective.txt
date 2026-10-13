@@ -1,0 +1,106 @@
+ness@guilDness:/mnt/c/Users/ness/rust-solana-week3$ cd /mnt/c/Users/ness/week2-detective
+npm init -y
+npm i @solana/web3.js@1 typescript ts-node @types/node
+npx ts-node inspect.ts
+Wrote to /mnt/c/Users/ness/week2-detective/package.json:
+
+{
+  "name": "week2-detective",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
+
+
+
+npm warn deprecated uuid@8.3.2: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+
+added 75 packages, and audited 76 packages in 17s
+
+10 packages are looking for funding
+  run `npm fund` for details
+
+4 moderate severity vulnerabilities
+
+To address all issues, run:
+  npm audit fix
+
+Run `npm audit` for details.
+
+### 1. SOL transfer (week 1)
+  https://explorer.solana.com/tx/2wnjwSnuEPE7Tdji3xEsue4VwWAe6QNt3QBzLq54Y24mpMqyaTTLfztev99NryMXXPwVoqXutFrUJcdJJbiHsry6?cluster=devnet
+  slot 510766340 | 2026-10-13T21:50:09.000Z | success | fee 5000 lamports | CU 150
+  Accounts:
+    [0] 3YTdTiXjtaU92jmA3YSNwdtaEx9GzbwNuNgTegoNAhmA  <signer, writable>
+    [1] 8y8MzbpTA69R8tvK5Pb56tCTgvb3nEc3XSP5if2m1Vrw  <writable>
+    [2] 11111111111111111111111111111111 (System Program)  <readonly>
+  Instructions:
+    #0 11111111111111111111111111111111 (System Program) :: transfer
+
+### 2. Native program call (week 4)
+  https://explorer.solana.com/tx/3Hyvyn3kFLrJMqWpWAXe6gbqAVGeZMeQDC64HntA9BiHBtnf81Sw3f8xqb1iPQzyKL4Khx7sNNNFqfBDDJyAQiXL?cluster=devnet
+  slot 510754193 | 2026-10-13T21:01:49.000Z | success | fee 5000 lamports | CU 5294
+  Accounts:
+    [0] 3YTdTiXjtaU92jmA3YSNwdtaEx9GzbwNuNgTegoNAhmA  <signer, writable>
+    [1] EkHMDik3nhk8WDE4GXRBR9xsC57rBPW7JCxj3TZsnERH (Week 4 native program)  <readonly>
+  Instructions:
+    #0 EkHMDik3nhk8WDE4GXRBR9xsC57rBPW7JCxj3TZsnERH (Week 4 native program)
+
+### 3. Anchor increment (week 5)
+  https://explorer.solana.com/tx/433ELcpd2VxQMfhn36NM5HqTpydBueN3t4zrvBEcrbdgZSwFLDJfzn4ivjZSN6EeNFC6AyjQ118Z1Bh2ijmcxiEC?cluster=devnet
+  slot 510759424 | 2026-10-13T21:22:37.000Z | success | fee 5000 lamports | CU 2143
+  Accounts:
+    [0] 3YTdTiXjtaU92jmA3YSNwdtaEx9GzbwNuNgTegoNAhmA  <signer, writable>
+    [1] Cizm4CRwPtMdMcv2kJDWkrryX1E8SvVTC6FpnFPpwMBt  <writable>
+    [2] Ahb8ixuUdBVmNZDc8hpbwcxRrro2Jmj9cFgMKAkzaXqw (Week 5 Anchor counter)  <readonly>
+  Instructions:
+    #0 Ahb8ixuUdBVmNZDc8hpbwcxRrro2Jmj9cFgMKAkzaXqw (Week 5 Anchor counter)
+
+### 4. PDA profile create (week 6)
+  https://explorer.solana.com/tx/4zc1JyvxKjCAkU7qvSKjhq8cho9Ey2etCHWUi6oYoqTcz3jFXAbLJpFJs4uhdpzQKqwxrLTCajPZZTApcqz3J6sT?cluster=devnet
+  slot 510762995 | 2026-10-13T21:36:49.000Z | success | fee 5000 lamports | CU 14154
+  Accounts:
+    [0] 3YTdTiXjtaU92jmA3YSNwdtaEx9GzbwNuNgTegoNAhmA  <signer, writable>
+    [1] GFVtwp9X4QHPScqnWQocbo4ZYqUjLYkwKC4idBaxGQyz  <writable>
+    [2] 11111111111111111111111111111111 (System Program)  <readonly>
+    [3] T5HVprUq7anMnSP3QuX1jJakU3mmVd4g472YD5DkNKz (Week 6 Anchor profile)  <readonly>
+  Instructions:
+    #0 T5HVprUq7anMnSP3QuX1jJakU3mmVd4g472YD5DkNKz (Week 6 Anchor profile)
+      ↳ inner (from #0) 11111111111111111111111111111111 (System Program) :: createAccount
+
+### 5. Token-2022 mint create (week 7)
+  https://explorer.solana.com/tx/B5t3gQxU1iCXDZ4eboWZZRww6gKcAwiApm3cdzxzWJcKwKc9uhhcNFvvaExutW5qCMsJtKzXf7XoWeVN2dvB19M?cluster=devnet
+  slot 510764828 | 2026-10-13T21:44:08.000Z | success | fee 10000 lamports | CU 14519
+  Accounts:
+    [0] 3YTdTiXjtaU92jmA3YSNwdtaEx9GzbwNuNgTegoNAhmA  <signer, writable>
+    [1] 6YFZpZNubXndLAduv2uiPa3LCE3wdSRigtrcLGwojEyZ  <signer, writable>
+    [2] 11111111111111111111111111111111 (System Program)  <readonly>
+    [3] SysvarRent111111111111111111111111111111111 (Sysvar: Rent)  <readonly>
+    [4] TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb (Token-2022 Program)  <readonly>
+  Instructions:
+    #0 11111111111111111111111111111111 (System Program) :: createAccount
+    #1 TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb (Token-2022 Program) :: initializeMetadataPointer
+    #2 TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb (Token-2022 Program) :: initializeMint
+    #3 TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb (Token-2022 Program) :: initializeTokenMetadata
+    #4 TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb (Token-2022 Program) :: updateTokenMetadataField
+
+### 6. Token transfer (week 7)
+  https://explorer.solana.com/tx/5o4MUyJGTdsYbcfDxAU2M5A9mPUgNMnEDaQNxTXwj8taJSpvS8GmtQYRUzD4qvjzSVhLRkPQCYW3aWLyU7LhP6sw?cluster=devnet
+  slot 510764852 | 2026-10-13T21:44:14.000Z | success | fee 5000 lamports | CU 2976
+  Accounts:
+    [0] 3YTdTiXjtaU92jmA3YSNwdtaEx9GzbwNuNgTegoNAhmA  <signer, writable>
+    [1] 9B7FCE5ZB2FQ6jCKGDFfZKUpHxwnRi8ywrVgPHnD5R2P  <writable>
+    [2] 9V22GcNo81eziYzHLyZTSLVMMYvFf3RCkQNiegi9kXPB  <writable>
+    [3] 6YFZpZNubXndLAduv2uiPa3LCE3wdSRigtrcLGwojEyZ  <readonly>
+    [4] TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb (Token-2022 Program)  <readonly>
+  Instructions:
+    #0 TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb (Token-2022 Program) :: transferChecked
+
+Saved full report to detective.json
+ness@guilDness:/mnt/c/Users/ness/week2-detective$

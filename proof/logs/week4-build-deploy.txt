@@ -1,0 +1,33 @@
+ness@guilDness:/mnt/c/Users/ness/week4-solana-program$ solana config set --url devnet --keypair ~/.config/solana/week4.json
+Config File: /home/ness/.config/solana/cli/config.yml
+RPC URL: https://api.devnet.solana.com
+WebSocket URL: wss://api.devnet.solana.com/ (computed)
+Keypair Path: /home/ness/.config/solana/week4.json
+Commitment: confirmed
+ness@guilDness:/mnt/c/Users/ness/week4-solana-program$ solana balance
+5 SOL
+ness@guilDness:/mnt/c/Users/ness/week4-solana-program$ cargo build-sbf
+   ... (compiler output omitted)
+   Compiling solana-program v5.1.0
+   Compiling week4-solana-program v0.1.0 (/mnt/c/Users/ness/week4-solana-program)
+    Finished `release` profile [optimized] target(s) in 8.16s
+ness@guilDness:/mnt/c/Users/ness/week4-solana-program$ ls -lh target/deploy/
+total 24K
+-rwxrwxrwx 1 ness ness 227 Oct 14 01:58 week4_solana_program-keypair.json
+-rwxrwxrwx 1 ness ness 24K Oct 14 01:58 week4_solana_program.so
+
+ness@guilDness:/mnt/c/Users/ness/week4-solana-program$ solana program deploy target/deploy/week4_solana_program.so
+[buffer recovery seed phrase removed]
+Program Id: EkHMDik3nhk8WDE4GXRBR9xsC57rBPW7JCxj3TZsnERH
+
+Signature: g5MHR3GUmkgCJuhyV7EsiE694E54M1y9YwrHJCBt6P28tMdTWvCTFNLgwrZGkyMLaNen6v36k35GJaFmsRdcUEJ
+
+ness@guilDness:/mnt/c/Users/ness/week4-solana-program$ solana program show EkHMDik3nhk8WDE4GXRBR9xsC57rBPW7JCxj3TZsnERH
+
+Program Id: EkHMDik3nhk8WDE4GXRBR9xsC57rBPW7JCxj3TZsnERH
+Owner: BPFLoaderUpgradeab1e11111111111111111111111
+ProgramData Address: Hkm6ZDD8PchiWazYLbBK4wZcvmtzwUeVHcpJxWEEwESP
+Authority: 3YTdTiXjtaU92jmA3YSNwdtaEx9GzbwNuNgTegoNAhmA
+Last Deployed In Slot: 510753533
+Data Length: 24552 (0x5fe8) bytes
+Balance: 0.125603 SOL

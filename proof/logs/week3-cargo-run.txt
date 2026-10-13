@@ -1,0 +1,34 @@
+   Compiling rust-solana-week3 v0.1.0 (/mnt/c/Users/ness/almau-solana/week3-rust-cli)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.17s
+     Running `target/debug/rust-solana-week3`
+=== Mini Solana Ledger (AlmaU Week 3) ===
+Commands:
+  new <name>                   create account
+  airdrop <name> <sol>         get test SOL (max 5 SOL)
+  transfer <from> <to> <sol>   send SOL (fee 5000 lamports)
+  balance <name>               show balance
+  accounts                     list all accounts
+  history                      list all transactions
+  convert <sol>                SOL -> lamports
+  help | exit
+
+> ✔ account 'ness' created
+
+> ✔ account 'bob' created
+
+> ✔ airdropped 2.000000000 SOL to ness
+
+> ✔ sent 0.500000000 SOL ness -> bob (fee 5000 lamports)
+
+> ✘ error: insufficient funds: need 9000005000 lamports, have 500000000
+
+> ✘ error: account 'carol' not found
+
+>   ness            1499995000 lamports  (1.499995000 SOL), txs: 2
+  bob              500000000 lamports  (0.500000000 SOL), txs: 0
+  total: 1.999995000 SOL
+
+>   #1   AIRDROP   ness <- 2.000000000 SOL
+  #2   TRANSFER  ness -> bob  0.500000000 SOL (fee 5000 lamports)
+
+> bye!

@@ -1,0 +1,15 @@
+ness@guilDness:/mnt/c/Users/ness/rust-solana-week3$ solana-keygen new --no-bip39-passphrase -o ~/friend.json --force
+solana transfer $(solana-keygen pubkey ~/friend.json) 0.1 --allow-unfunded-recipient
+solana balance $(solana-keygen pubkey ~/friend.json)
+Generating a new keypair
+Wrote new keypair to /home/ness/friend.json
+=========================================================================
+pubkey: 8y8MzbpTA69R8tvK5Pb56tCTgvb3nEc3XSP5if2m1Vrw
+=========================================================================
+Save this seed phrase to recover your new keypair:
+[seed phrase removed]
+=========================================================================
+
+Signature: 2wnjwSnuEPE7Tdji3xEsue4VwWAe6QNt3QBzLq54Y24mpMqyaTTLfztev99NryMXXPwVoqXutFrUJcdJJbiHsry6
+
+0.1 SOL

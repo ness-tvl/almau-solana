@@ -1,0 +1,14 @@
+   Compiling rust-solana-week3 v0.1.0 (/mnt/c/Users/ness/almau-solana/week3-rust-cli)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.25s
+     Running unittests src/main.rs (target/debug/deps/rust_solana_week3-a47696fa9688e0a4)
+
+running 6 tests
+test tests::airdrop_limit_and_same_account ... ok
+test tests::command_parsing ... ok
+test tests::duplicate_and_missing_accounts ... ok
+test tests::insufficient_funds_is_rejected ... ok
+test tests::parse_sol_to_lamports ... ok
+test tests::transfer_moves_funds_and_charges_fee ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

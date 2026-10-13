@@ -1,0 +1,18 @@
+ness@guilDness:/mnt/c/Users/ness/week5-counter$ npx ts-node client/client.ts
+Program: Ahb8ixuUdBVmNZDc8hpbwcxRrro2Jmj9cFgMKAkzaXqw
+Wallet:  3YTdTiXjtaU92jmA3YSNwdtaEx9GzbwNuNgTegoNAhmA
+
+initialize: https://explorer.solana.com/tx/46yCFugJG9PjhVbQJqXkxn2ChWxhCMJoKuWKqGDtbvx5Qs3ceuGMn87anjbHFuxzFRUctZ6JPWhz6TuGtjNMwBbV?cluster=devnet
+  count = 0
+
+increment: https://explorer.solana.com/tx/433ELcpd2VxQMfhn36NM5HqTpydBueN3t4zrvBEcrbdgZSwFLDJfzn4ivjZSN6EeNFC6AyjQ118Z1Bh2ijmcxiEC?cluster=devnet
+  count = 1
+
+increment: https://explorer.solana.com/tx/uMgSqZfYJoKu8y7hn89z1c58dkKMawYiVfU6cyCtF6pZfjmZKonDBBkAKwW3w9Q9Jr855sYmEh61fwLfaUcLRsK?cluster=devnet
+  count = 2
+
+decrement: https://explorer.solana.com/tx/NSFaqbt2ovTQtHdJTsyKuee7N84dmFFp5goiCCnRf39nh68HZzxKfmGnD9N72xJBXfweZcsNsfU4jCrD1cUSMbD?cluster=devnet
+  count = 1
+  authority = 3YTdTiXjtaU92jmA3YSNwdtaEx9GzbwNuNgTegoNAhmA
+
+Counter account: https://explorer.solana.com/address/Cizm4CRwPtMdMcv2kJDWkrryX1E8SvVTC6FpnFPpwMBt?cluster=devnet

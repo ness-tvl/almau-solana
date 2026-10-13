@@ -1,0 +1,15 @@
+{
+  "name": "almau-solana-proof",
+  "version": "1.0.0",
+  "private": true,
+  "description": "On-chain verification of AlmaU Solana weeks 1-8 (devnet)",
+  "scripts": {
+    "verify": "ts-node verify.ts"
+  },
+  "dependencies": {
+    "@solana/web3.js": "^1.99.0",
+    "@types/node": "^26.6.5",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}

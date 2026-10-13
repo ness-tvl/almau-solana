@@ -1,0 +1,38 @@
+AlmaU Solana weeks 1–8: on-chain verification (devnet)
+Checked at: 2026-10-13T22:23:12.907Z 
+
+— Programs —
+✅ Week 4 native program EkHMDik3nhk8WDE4GXRBR9xsC57rBPW7JCxj3TZsnERH  — executable=true, owner=BPF Upgradeable Loader
+✅ Week 5 Anchor counter Ahb8ixuUdBVmNZDc8hpbwcxRrro2Jmj9cFgMKAkzaXqw  — executable=true, owner=BPF Upgradeable Loader
+✅ Week 6 Anchor profile T5HVprUq7anMnSP3QuX1jJakU3mmVd4g472YD5DkNKz  — executable=true, owner=BPF Upgradeable Loader
+✅ Week 8 Liquidity Vault CrnPgu9bTk75BJTiPDJSG2qBnmSQwRTnJSrfy1KYBvne  — executable=true, owner=BPF Upgradeable Loader
+
+— Accounts —
+✅ W1 recipient 8y8Mzbp… received 0.1 SOL  — 0.1 SOL
+✅ W5 Counter Cizm4CRw… owned by counter program, count = 1  — count=1
+✅ W6 Profile PDA GFVtwp9X… closed by delete_profile (rent returned)
+✅ W7 Token-2022 mint 6YFZpZNu… with on-chain metadata  — name=Ness Coin, symbol=NESS, supply=1000
+✅ W8 VaultConfig PDA 29twcb9Q… owned by vault program
+✅ W8 Share mint B9Vc8zsg… — mint authority is the vault PDA  — decimals=9
+✅ W8 Vault token account G9iHqrrg… (Token-2022)
+✅ W8 UserPosition PDA EuQ8aGN3… owned by vault program
+
+— Transactions —
+✅ W1 transfer 0.1 SOL  — slot 510766340, finalized
+✅ W4 deploy  — slot 510753533, finalized
+✅ W4 hello call  — slot 510754193, finalized
+✅ W5 initialize  — slot 510759420, finalized
+✅ W5 increment #1  — slot 510759424, finalized
+✅ W5 increment #2  — slot 510759441, finalized
+✅ W5 decrement  — slot 510759446, finalized
+✅ W6 create_profile  — slot 510762995, finalized
+✅ W6 update_profile  — slot 510763222, finalized
+✅ W6 delete_profile  — slot 510763566, finalized
+✅ W7 create mint  — slot 510764828, finalized
+✅ W7 mint 1000  — slot 510764836, finalized
+✅ W7 transfer 100  — slot 510764852, finalized
+✅ W8 initialize_vault  — slot 510770855, finalized
+✅ W8 open_position  — slot 510770985, finalized
+✅ W8 update_config  — slot 510771023, finalized
+
+Result: 28 passed, 0 failed
