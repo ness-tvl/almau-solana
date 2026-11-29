@@ -1,0 +1,19 @@
+skip_local_validator = true
+
+[toolchain]
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.devnet]
+week8_vault = "43w4g3oiwSRL4QJJtjwz8FU2VD7h9g4aKLfL3Y1YTozV"
+
+[provider]
+cluster = "devnet"
+wallet = "~/.config/solana/week4.json"
+
+[scripts]
+test = "cargo test"
+
+[hooks]

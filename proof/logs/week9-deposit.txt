@@ -1,0 +1,126 @@
+ness@guilDness:/mnt/c/Users/ness/almau-solana/week9-deposit$ npx ts-node client/client.ts deposit 100
+Program:         CrnPgu9bTk75BJTiPDJSG2qBnmSQwRTnJSrfy1KYBvne
+Wallet:          3YTdTiXjtaU92jmA3YSNwdtaEx9GzbwNuNgTegoNAhmA
+Underlying mint: 6YFZpZNubXndLAduv2uiPa3LCE3wdSRigtrcLGwojEyZ (decimals 9, TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb)
+Vault PDA:       29twcb9Q3Exbsteew9DEbL3PK8d6onQULeYJB2mMRTfk
+Share mint PDA:  B9Vc8zsgMUZoMvHAmWXw6ZGGh2hLiFjLzSzXPE3AYr7Y
+Vault tokens:    G9iHqrrgrNMg3USVhJFGWcbniLPRjVSK7nuL1DorrrdE
+Position PDA:    EuQ8aGN3AzNxaDfsVLZvbQLW3zRNvGAbLh3mAiirjHzG
+
+Before: wallet 900 tokens, 0 shares
+deposit: https://explorer.solana.com/tx/4ozfpFRnhe8kDLz6GQA2AXsMZmd6q76zcThvLq8LkaowVsPUzu8vxv4XtAovtQhuF6wG4FwkEeqvURyeqWGbuXc3?cluster=devnet
+After:  wallet 800 tokens, 99 shares
+
+VaultConfig:
+  admin:           3YTdTiXjtaU92jmA3YSNwdtaEx9GzbwNuNgTegoNAhmA
+  underlying_mint: 6YFZpZNubXndLAduv2uiPa3LCE3wdSRigtrcLGwojEyZ
+  share_mint:      B9Vc8zsgMUZoMvHAmWXw6ZGGh2hLiFjLzSzXPE3AYr7Y
+  deposit_cap:     1000000 (raw 1000000000000000)
+  fee_bps:         100 (1%)
+  paused:          false
+  total_deposited: 100 (raw 100000000000)
+  total_shares:    99 (raw 99000000000)
+
+Share token (mint):
+  decimals:        9
+  supply:          99000000000
+  mint authority:  29twcb9Q3Exbsteew9DEbL3PK8d6onQULeYJB2mMRTfk (= vault PDA)
+Vault token account balance: 100
+  price per share: 1.010101 (grows when deposit fees stay in the vault)
+
+My wallet:
+  tokens: 800  shares: 99
+
+UserPosition:
+  owner:     3YTdTiXjtaU92jmA3YSNwdtaEx9GzbwNuNgTegoNAhmA
+  deposited: 100 (raw 100000000000)
+  shares:    99 (raw 99000000000)
+  created:   2026-10-13T22:08:38.000Z
+
+Explorer:
+  vault:       https://explorer.solana.com/address/29twcb9Q3Exbsteew9DEbL3PK8d6onQULeYJB2mMRTfk?cluster=devnet
+  share mint:  https://explorer.solana.com/address/B9Vc8zsgMUZoMvHAmWXw6ZGGh2hLiFjLzSzXPE3AYr7Y?cluster=devnet
+  position:    https://explorer.solana.com/address/EuQ8aGN3AzNxaDfsVLZvbQLW3zRNvGAbLh3mAiirjHzG?cluster=devnet
+ness@guilDness:/mnt/c/Users/ness/almau-solana/week9-deposit$ npx ts-node client/client.ts deposit 50
+Program:         CrnPgu9bTk75BJTiPDJSG2qBnmSQwRTnJSrfy1KYBvne
+Wallet:          3YTdTiXjtaU92jmA3YSNwdtaEx9GzbwNuNgTegoNAhmA
+Underlying mint: 6YFZpZNubXndLAduv2uiPa3LCE3wdSRigtrcLGwojEyZ (decimals 9, TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb)
+Vault PDA:       29twcb9Q3Exbsteew9DEbL3PK8d6onQULeYJB2mMRTfk
+Share mint PDA:  B9Vc8zsgMUZoMvHAmWXw6ZGGh2hLiFjLzSzXPE3AYr7Y
+Vault tokens:    G9iHqrrgrNMg3USVhJFGWcbniLPRjVSK7nuL1DorrrdE
+Position PDA:    EuQ8aGN3AzNxaDfsVLZvbQLW3zRNvGAbLh3mAiirjHzG
+
+Before: wallet 800 tokens, 99 shares
+deposit: https://explorer.solana.com/tx/2h2Ahcx8GRT1exAhmbTgNEjwQ1sQQgRAyeiqGQoJPRaCwfhwKowwJnXUypRzgFeqwHNKRNMwAEtHHqpKzc3cQZFG?cluster=devnet
+After:  wallet 750 tokens, 148.005 shares
+
+VaultConfig:
+  admin:           3YTdTiXjtaU92jmA3YSNwdtaEx9GzbwNuNgTegoNAhmA
+  underlying_mint: 6YFZpZNubXndLAduv2uiPa3LCE3wdSRigtrcLGwojEyZ
+  share_mint:      B9Vc8zsgMUZoMvHAmWXw6ZGGh2hLiFjLzSzXPE3AYr7Y
+  deposit_cap:     1000000 (raw 1000000000000000)
+  fee_bps:         100 (1%)
+  paused:          false
+  total_deposited: 150 (raw 150000000000)
+  total_shares:    148 (raw 148005000000)
+
+Share token (mint):
+  decimals:        9
+  supply:          148005000000
+  mint authority:  29twcb9Q3Exbsteew9DEbL3PK8d6onQULeYJB2mMRTfk (= vault PDA)
+Vault token account balance: 150
+  price per share: 1.013479 (grows when deposit fees stay in the vault)
+
+My wallet:
+  tokens: 750  shares: 148.005
+
+UserPosition:
+  owner:     3YTdTiXjtaU92jmA3YSNwdtaEx9GzbwNuNgTegoNAhmA
+  deposited: 150 (raw 150000000000)
+  shares:    148 (raw 148005000000)
+  created:   2026-10-13T22:08:38.000Z
+
+Explorer:
+  vault:       https://explorer.solana.com/address/29twcb9Q3Exbsteew9DEbL3PK8d6onQULeYJB2mMRTfk?cluster=devnet
+  share mint:  https://explorer.solana.com/address/B9Vc8zsgMUZoMvHAmWXw6ZGGh2hLiFjLzSzXPE3AYr7Y?cluster=devnet
+  position:    https://explorer.solana.com/address/EuQ8aGN3AzNxaDfsVLZvbQLW3zRNvGAbLh3mAiirjHzG?cluster=devnet
+ness@guilDness:/mnt/c/Users/ness/almau-solana/week9-deposit$ npx ts-node client/client.ts show
+Program:         CrnPgu9bTk75BJTiPDJSG2qBnmSQwRTnJSrfy1KYBvne
+Wallet:          3YTdTiXjtaU92jmA3YSNwdtaEx9GzbwNuNgTegoNAhmA
+Underlying mint: 6YFZpZNubXndLAduv2uiPa3LCE3wdSRigtrcLGwojEyZ (decimals 9, TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb)
+Vault PDA:       29twcb9Q3Exbsteew9DEbL3PK8d6onQULeYJB2mMRTfk
+Share mint PDA:  B9Vc8zsgMUZoMvHAmWXw6ZGGh2hLiFjLzSzXPE3AYr7Y
+Vault tokens:    G9iHqrrgrNMg3USVhJFGWcbniLPRjVSK7nuL1DorrrdE
+Position PDA:    EuQ8aGN3AzNxaDfsVLZvbQLW3zRNvGAbLh3mAiirjHzG
+
+VaultConfig:
+  admin:           3YTdTiXjtaU92jmA3YSNwdtaEx9GzbwNuNgTegoNAhmA
+  underlying_mint: 6YFZpZNubXndLAduv2uiPa3LCE3wdSRigtrcLGwojEyZ
+  share_mint:      B9Vc8zsgMUZoMvHAmWXw6ZGGh2hLiFjLzSzXPE3AYr7Y
+  deposit_cap:     1000000 (raw 1000000000000000)
+  fee_bps:         100 (1%)
+  paused:          false
+  total_deposited: 150 (raw 150000000000)
+  total_shares:    148 (raw 148005000000)
+
+Share token (mint):
+  decimals:        9
+  supply:          148005000000
+  mint authority:  29twcb9Q3Exbsteew9DEbL3PK8d6onQULeYJB2mMRTfk (= vault PDA)
+Vault token account balance: 150
+  price per share: 1.013479 (grows when deposit fees stay in the vault)
+
+My wallet:
+  tokens: 750  shares: 148.005
+
+UserPosition:
+  owner:     3YTdTiXjtaU92jmA3YSNwdtaEx9GzbwNuNgTegoNAhmA
+  deposited: 150 (raw 150000000000)
+  shares:    148 (raw 148005000000)
+  created:   2026-10-13T22:08:38.000Z
+
+Explorer:
+  vault:       https://explorer.solana.com/address/29twcb9Q3Exbsteew9DEbL3PK8d6onQULeYJB2mMRTfk?cluster=devnet
+  share mint:  https://explorer.solana.com/address/B9Vc8zsgMUZoMvHAmWXw6ZGGh2hLiFjLzSzXPE3AYr7Y?cluster=devnet
+  position:    https://explorer.solana.com/address/EuQ8aGN3AzNxaDfsVLZvbQLW3zRNvGAbLh3mAiirjHzG?cluster=devnet
+ness@guilDness:/mnt/c/Users/ness/almau-solana/week9-deposit$ 

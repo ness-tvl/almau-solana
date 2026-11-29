@@ -1,0 +1,68 @@
+ness@guilDness:/mnt/c/Users/ness/almau-solana/week11-raydium-pool$ npx ts-node pool.ts token
+Wallet: 3YTdTiXjtaU92jmA3YSNwdtaEx9GzbwNuNgTegoNAhmA
+
+Test token created: Ness USD (USDN), 6 decimals
+  mint: FBqUdDr7TxDY1PrjZB4svkToJSxScdyotpMqa3Rh1QwW
+  minted 1 000 000 USDN to J2rC2aUrcL59nEQZyyMNTLBfEq1JQTTCitxQqdkBb6uP
+  tx: https://explorer.solana.com/tx/5jLggR8fDDtm41FuBTPLdTJFDQXkffxUsbaNJoEYwhHwn2PazakAwE8rgiQFCpdGYJpwaYEoLwDBiWX3WN33hcfT?cluster=devnet
+  explorer: https://explorer.solana.com/address/FBqUdDr7TxDY1PrjZB4svkToJSxScdyotpMqa3Rh1QwW?cluster=devnet
+ness@guilDness:/mnt/c/Users/ness/almau-solana/week11-raydium-pool$ npx ts-node pool.ts configs
+Wallet: 3YTdTiXjtaU92jmA3YSNwdtaEx9GzbwNuNgTegoNAhmA
+
+Raydium CLMM AmmConfig accounts in this cluster: 3
+  index 0: fee 0.25%  tick spacing 60  CD4aJtX11cqTCAc83nxSPkkh5JW2yjD6uwHeovjqQ1qu
+  index 1: fee 0.01%  tick spacing 1  F8aaMZVpXaQHk3Qo9BPDhsa7RgpfrfiRsk8L3iXnq3AT
+  index 2: fee 0.05%  tick spacing 10  FZdkW5jiYsjTnCVqFqPrxrQisQkCYrohd7ArZhoKnM8q
+ness@guilDness:/mnt/c/Users/ness/almau-solana/week11-raydium-pool$ npx ts-node pool.ts create 0.5
+Wallet: 3YTdTiXjtaU92jmA3YSNwdtaEx9GzbwNuNgTegoNAhmA
+
+CLMM pool created: NESS/USDN, fee 0.25%, tick spacing 60
+  token0 = NESS, token1 = USDN (Raydium sorts mints by address)
+  initial price: 1 NESS = 0.5 USDN
+  pool: FXtAmHutuaAKpSh8KWvvGRS4L7rmhaLrjxcPMQKFtX7T
+  tx: https://explorer.solana.com/tx/3xHYNBmxHdTgZWUNJvAWhj8HyQaWbo3UtMYZAxteDvvvURZcNZT4aRKX3GgRJMNEVNCD87rrPtNF44HPBMA1Zds1?cluster=devnet
+ness@guilDness:/mnt/c/Users/ness/almau-solana/week11-raydium-pool$ npx ts-node pool.ts seed 400
+Wallet: 3YTdTiXjtaU92jmA3YSNwdtaEx9GzbwNuNgTegoNAhmA
+
+Liquidity added: 400 NESS + matching USDN
+  range: ticks [-89880, -62100) = 1 NESS between 0.1250 and 2.0099 USDN
+  position NFT: 8paNn6E5Pa3ehZhCuzCWZWYJN3fgwabfDHTe6U3iEkhR
+  tx: https://explorer.solana.com/tx/3soJHmRFVzhJSGNsKt1LUpdt8iu5HDRey6GUyR6Bu3K2SrgXUvsoP3e8QT77tLyAozJuwRDjAaN5cjDtj2nyqHwo?cluster=devnet
+ness@guilDness:/mnt/c/Users/ness/almau-solana/week11-raydium-pool$ npx ts-node pool.ts swap 10 NESS
+Wallet: 3YTdTiXjtaU92jmA3YSNwdtaEx9GzbwNuNgTegoNAhmA
+
+Swap 10 NESS: spot quote 4.987499, minimum accepted 4.837874 (slippage 3%)
+  Swapped -> 4.925928 USDN (price impact 1.23% vs spot)
+  price: 1 NESS = 0.500000 -> 0.487731 USDN
+  tx: https://explorer.solana.com/tx/5msszYbsHYefedX2YBjx6AaX9rFRWJmf25bpotyWEozvxu3LwcJyrEt7qGMrkmgowH5oySuNzhgUxwj5Fx16DgWA?cluster=devnet
+ness@guilDness:/mnt/c/Users/ness/almau-solana/week11-raydium-pool$ npx ts-node pool.ts swap 3 USDN
+Wallet: 3YTdTiXjtaU92jmA3YSNwdtaEx9GzbwNuNgTegoNAhmA
+
+Swap 3 USDN: spot quote 6.1355526, minimum accepted 5.951486022 (slippage 3%)
+  Swapped -> 6.089314205 NESS (price impact 0.75% vs spot)
+  price: 1 NESS = 0.487731 -> 0.495166 USDN
+  tx: https://explorer.solana.com/tx/5f9oaLb4mqcdCCUMo91tPtVoNw38t8Pfn7s5z3VZmaoviczn8zBqJw8u7YkxtDWVSAY9F6FymhFLeo86EqTvxMRX?cluster=devnet
+ness@guilDness:/mnt/c/Users/ness/almau-solana/week11-raydium-pool$ npx ts-node pool.ts swap 20 NESS 0.2
+Wallet: 3YTdTiXjtaU92jmA3YSNwdtaEx9GzbwNuNgTegoNAhmA
+
+Swap 20 NESS: spot quote 9.878567, minimum accepted 9.858809 (slippage 0.2%)
+  REJECTED by Raydium: TooLittleOutputReceived — the price impact is bigger than the allowed slippage.
+  Nothing was swapped. Use a smaller amount or a larger slippage.
+ness@guilDness:/mnt/c/Users/ness/almau-solana/week11-raydium-pool$ npx ts-node pool.ts show
+Wallet: 3YTdTiXjtaU92jmA3YSNwdtaEx9GzbwNuNgTegoNAhmA
+
+NESS mint: 6YFZpZNubXndLAduv2uiPa3LCE3wdSRigtrcLGwojEyZ
+USDN mint: FBqUdDr7TxDY1PrjZB4svkToJSxScdyotpMqa3Rh1QwW
+
+Pool: FXtAmHutuaAKpSh8KWvvGRS4L7rmhaLrjxcPMQKFtX7T
+  NESS = token0, USDN = token1; fee 0.25%, tick spacing 60
+  price: 1 NESS = 0.495166 USDN   (tick -76110)
+  active liquidity L = 17844712436
+  pool vaults: 403.910685784 NESS, 197.619314 USDN
+  initialized tick arrays: -90000, -64800
+
+My position (NFT 8paNn6E5Pa3ehZhCuzCWZWYJN3fgwabfDHTe6U3iEkhR):
+  ticks [-89880, -62100) — in range, earning fees
+  liquidity 17844712436; now holds ≈ 403.8857 NESS + 197.6118 USDN
+
+Explorer: https://explorer.solana.com/address/FXtAmHutuaAKpSh8KWvvGRS4L7rmhaLrjxcPMQKFtX7T?cluster=devnet

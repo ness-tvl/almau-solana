@@ -1,0 +1,22 @@
+{
+  "name": "week12-vault-swap",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AlmaU Solana Week 12: vault swaps through Raydium CLMM with slippage protection",
+  "scripts": {
+    "strategy": "ts-node strategy.ts",
+    "vault": "ts-node client/client.ts",
+    "test": "ts-node test/test-strategy.ts"
+  },
+  "dependencies": {
+    "@anchor-lang/core": "1.2.1",
+    "@solana/web3.js": "^1.99.0",
+    "@types/node": "^26.6.11",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  },
+  "devDependencies": {
+    "@solana/kit": "^8.6.0",
+    "litesvm": "^1.6.2"
+  }
+}

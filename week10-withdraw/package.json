@@ -1,0 +1,19 @@
+{
+  "name": "week10-withdraw",
+  "version": "1.0.0",
+  "description": "AlmaU Solana Week 10: CPI withdraw from the vault",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@anchor-lang/core": "^1.2.1",
+    "@solana/web3.js": "^1.99.0",
+    "@types/node": "^26.6.5",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}
