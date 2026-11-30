@@ -20,7 +20,7 @@ use anchor_spl::token_interface::{
     self, Burn, Mint, MintTo, TokenAccount, TokenInterface, TransferChecked,
 };
 
-declare_id!("43w4g3oiwSRL4QJJtjwz8FU2VD7h9g4aKLfL3Y1YTozV");
+declare_id!("CrnPgu9bTk75BJTiPDJSG2qBnmSQwRTnJSrfy1KYBvne");
 
 pub const VAULT_SEED: &[u8] = b"vault";
 pub const SHARE_SEED: &[u8] = b"share";

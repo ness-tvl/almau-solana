@@ -7,7 +7,7 @@ resolution = true
 skip-lint = false
 
 [programs.devnet]
-week8_vault = "43w4g3oiwSRL4QJJtjwz8FU2VD7h9g4aKLfL3Y1YTozV"
+week8_vault = "CrnPgu9bTk75BJTiPDJSG2qBnmSQwRTnJSrfy1KYBvne"
 
 [provider]
 cluster = "devnet"

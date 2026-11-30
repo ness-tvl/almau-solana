@@ -1,0 +1,162 @@
+ness@guilDness:/mnt/c/Users/ness/almau-solana/week13-vault-position$ anchor deploy --provider.cluster devnet
+Warning: 'anchor deploy' is deprecated. Use 'anchor program deploy' instead.
+Deploying cluster: https://api.devnet.solana.com
+Upgrade authority: /home/ness/.config/solana/week4.json
+Deploying program "week8_vault"...
+Program path: /mnt/c/Users/ness/almau-solana/week13-vault-position/target/deploy/week8_vault.so...
+Program already exists, upgrading...
+Auto-extending program data by 77016 bytes (415176 → 492192) before upgrade…                                                                                    
+Sending upgrade transaction...                                                                                                                                  
+Signature: 3R68TbZCJxoJmqkRyxPeCZjwRM7MATeU93moL62qP59tedfKgESu5k5iSBe83gDQoE3vVxJdK7mzQXCLVCpCVy9h                                                             
+Program ID: CrnPgu9bTk75BJTiPDJSG2qBnmSQwRTnJSrfy1KYBvne
+
+Writing metadata account...
+ ├─ metadata: BLLrWZUvxEuN6sudevYv5ngLGZm8GnoPrZNyhfGyJtQ8
+ ├─ program: CrnPgu9bTk75BJTiPDJSG2qBnmSQwRTnJSrfy1KYBvne
+ └─ seed: idl
+
+[Success] Operation executed successfully
+IDL initialized.
+✓ Idl metadata created/updated
+Deploy success
+ness@guilDness:/mnt/c/Users/ness/almau-solana/week13-vault-position$ npx ts-node strategy.ts allocate 40
+
+Allocated 40 NESS vault -> strategy
+  tx: https://explorer.solana.com/tx/2hZaL6tpEdnmyb4HhCz5PA8vcmhZ8EvnRsWnciofDtFA7PXvbB2QhqKKByDNVfaX464qNNKQ4c3DmredNsVtxAR9?cluster=devnet
+
+Vault: 29twcb9Q3Exbsteew9DEbL3PK8d6onQULeYJB2mMRTfk
+  liquid NESS (for withdrawals): 31.347927435
+  total_deposited (book): 101.347927435   shares: 100
+Strategy: FCLM1La1GeLkPSaR7fRCnGGbiwigm2NTWCrmRrqDYuHK
+  pool: FXtAmHutuaAKpSh8KWvvGRS4L7rmhaLrjxcPMQKFtX7T   price 1 NESS = 0.481178 USDN
+  holds: 58.377535541 NESS + 5.638777 USDN  (≈ 70.0962 NESS at pool price)
+  allocated (net): 70 NESS   swaps: 2
+ness@guilDness:/mnt/c/Users/ness/almau-solana/week13-vault-position$ npx ts-node strategy.ts swap 30 NESS 5
+
+Vault swap 30 NESS: spot quote 14.399265, minimum 13.679301 (slippage 5%)
+  vault received 13.888373 USDN (price impact 3.55%)
+  pool price: 1 NESS = 0.481178 -> 0.447639 USDN
+  tx: https://explorer.solana.com/tx/5BXhDhxCfzqM5D9LkwEPY6gBSwdpj3FRYTfzUvEu9uWdgvE7EyWnNbn5tMtKsxAucrc6XEzLW1tLsfArVCLDrR3q?cluster=devnet
+
+Vault: 29twcb9Q3Exbsteew9DEbL3PK8d6onQULeYJB2mMRTfk
+  liquid NESS (for withdrawals): 31.347927435
+  total_deposited (book): 101.347927435   shares: 100
+Strategy: FCLM1La1GeLkPSaR7fRCnGGbiwigm2NTWCrmRrqDYuHK
+  pool: FXtAmHutuaAKpSh8KWvvGRS4L7rmhaLrjxcPMQKFtX7T   price 1 NESS = 0.447639 USDN
+  holds: 28.377535541 NESS + 19.52715 USDN  (≈ 72.0000 NESS at pool price)
+  allocated (net): 70 NESS   swaps: 3
+ness@guilDness:/mnt/c/Users/ness/almau-solana/week13-vault-position$ npx ts-node position.ts fund 1
+
+Sent 1 SOL to the authority PDA Ed3u3u7FCwxQkdNMF1M6zEwjM9P2yhyLzCPvmy4AMy23 (pays rent for Raydium accounts)
+  tx: https://explorer.solana.com/tx/4UH5kyn7V2P6ZWUeRdR1UPGBr3tA3CsobfihaYaXnbTvUASovwjk7AkvdexBMPAhxJefPTbHCiwBGBunRKX1hgmD?cluster=devnet
+
+Pool price: 1 NESS = 0.447639 USDN (tick -77120)
+Authority PDA Ed3u3u7FCwxQkdNMF1M6zEwjM9P2yhyLzCPvmy4AMy23: 1.0000 SOL
+Strategy free tokens: 28.377535541 NESS + 19.52715 USDN
+Rebalances so far: 0
+Vault CLMM position: none
+ness@guilDness:/mnt/c/Users/ness/almau-solana/week13-vault-position$ npx ts-node position.ts open 10
+
+Vault position opened: ticks [-78180, -76140) = 1 NESS between 0.4026 and 0.4937 USDN
+  position NFT (owned by the vault's authority PDA): G3a21yrCxBVdixiDNnQ1NqrvwdFBfGapmY84UD2LrmuQ
+  tx: https://explorer.solana.com/tx/41EUGAJ86pem7d6DJ4aQwK1E6HysADmfggv8eKRdBVqULTA4uKvhmMsE7hW4fym7NexLF8r5R9uMRvYpickyVWXa?cluster=devnet
+
+Pool price: 1 NESS = 0.447639 USDN (tick -77120)
+Authority PDA Ed3u3u7FCwxQkdNMF1M6zEwjM9P2yhyLzCPvmy4AMy23: 0.9706 SOL
+Strategy free tokens: 0.567550712 NESS + 6.065108 USDN
+Rebalances so far: 0
+Vault CLMM position (NFT G3a21yrCxBVdixiDNnQ1NqrvwdFBfGapmY84UD2LrmuQ):
+  range 1 NESS = 0.4026 … 0.4937 USDN, ticks [-78180, -76140) — IN RANGE, earning fees
+  liquidity 12316403890; holds ≈ 27.8100 NESS + 13.4620 USDN
+  explorer: https://explorer.solana.com/address/GoH3qicLheiEzFrT97DAgJH9P8mfK8Uq265SAdvxJWg4?cluster=devnet
+ness@guilDness:/mnt/c/Users/ness/almau-solana/week13-vault-position$ cd ../week11-raydium-pool && npx ts-node pool.ts swap 15 NESS 10 && npx ts-node pool.ts swap 7 USDN 10 && cd ../week13-vault-position
+Wallet: 3YTdTiXjtaU92jmA3YSNwdtaEx9GzbwNuNgTegoNAhmA
+
+Swap 15 NESS: spot quote 6.697804, minimum accepted 6.028023 (slippage 10%)
+  Swapped -> 6.628234 USDN (price impact 1.04% vs spot)
+  price: 1 NESS = 0.447639 -> 0.438388 USDN
+  tx: https://explorer.solana.com/tx/uuVSCDJHCB3ZWLYLY4xx4WRB7LbxGmswmNY2FXncvo9tZu88csJdeymr8HRcGqgkyFXsE8cKfKTkD6m2EdnL3Mw?cluster=devnet
+Wallet: 3YTdTiXjtaU92jmA3YSNwdtaEx9GzbwNuNgTegoNAhmA
+
+Swap 7 USDN: spot quote 15.927653639, minimum accepted 14.334888275 (slippage 10%)
+  Swapped -> 15.753468877 NESS (price impact 1.09% vs spot)
+  price: 1 NESS = 0.438388 -> 0.448137 USDN
+  tx: https://explorer.solana.com/tx/qTe2cNJJ1vvb6dnR9zHVpfU7yNR3JRzseVGX9mJUNsq3U9VKxsFcoWcnE42z6u6ssZszyTXBX5Lx1QfsCCtkBh6?cluster=devnet
+ness@guilDness:/mnt/c/Users/ness/almau-solana/week13-vault-position$ npx ts-node position.ts collect
+
+Fees collected: 0.012863142 token0 + 0.006002 token1
+  tx: https://explorer.solana.com/tx/66Gf9s8jdHB573VYoPQ9839VvAwdcfBtSgfp9CxrcVNYrdt3Ybu38J366jbbipmCtmXvhgykEvmibppVLMLyRCgE?cluster=devnet
+
+Pool price: 1 NESS = 0.448137 USDN (tick -77108)
+Authority PDA Ed3u3u7FCwxQkdNMF1M6zEwjM9P2yhyLzCPvmy4AMy23: 0.9706 SOL
+Strategy free tokens: 0.580413854 NESS + 6.07111 USDN
+Rebalances so far: 0
+Vault CLMM position (NFT G3a21yrCxBVdixiDNnQ1NqrvwdFBfGapmY84UD2LrmuQ):
+  range 1 NESS = 0.4026 … 0.4937 USDN, ticks [-78180, -76140) — IN RANGE, earning fees
+  liquidity 12316403890; holds ≈ 27.4870 NESS + 13.6067 USDN
+  explorer: https://explorer.solana.com/address/GoH3qicLheiEzFrT97DAgJH9P8mfK8Uq265SAdvxJWg4?cluster=devnet
+ness@guilDness:/mnt/c/Users/ness/almau-solana/week13-vault-position$ cd ../week11-raydium-pool && npx ts-node pool.ts swap 120 NESS 60 && cd ../week13-vault-position
+Wallet: 3YTdTiXjtaU92jmA3YSNwdtaEx9GzbwNuNgTegoNAhmA
+
+Swap 120 NESS: spot quote 53.641942, minimum accepted 21.456776 (slippage 60%)
+  Swapped -> 49.191965 USDN (price impact 8.30% vs spot)
+  price: 1 NESS = 0.448137 -> 0.367683 USDN
+  tx: https://explorer.solana.com/tx/2k7ES1ifcaiGuhHvhb2zzzLvT3mTWy3bzbXAppgWGBhnGtyrJjpLqcJB8Ceqf7vT7jX3NH6SJegUpVTxqGWywMZZ?cluster=devnet
+ness@guilDness:/mnt/c/Users/ness/almau-solana/week13-vault-position$ npx ts-node position.ts show
+
+Pool price: 1 NESS = 0.367683 USDN (tick -79087)
+Authority PDA Ed3u3u7FCwxQkdNMF1M6zEwjM9P2yhyLzCPvmy4AMy23: 0.9706 SOL
+Strategy free tokens: 0.580413854 NESS + 6.07111 USDN
+Rebalances so far: 0
+Vault CLMM position (NFT G3a21yrCxBVdixiDNnQ1NqrvwdFBfGapmY84UD2LrmuQ):
+  range 1 NESS = 0.4026 … 0.4937 USDN, ticks [-78180, -76140) — OUT OF RANGE, not earning → rebalance
+  liquidity 12316403890; holds ≈ 59.5216 NESS + 0.0000 USDN
+  explorer: https://explorer.solana.com/address/GoH3qicLheiEzFrT97DAgJH9P8mfK8Uq265SAdvxJWg4?cluster=devnet
+ness@guilDness:/mnt/c/Users/ness/almau-solana/week13-vault-position$ npx ts-node position.ts rebalance 10
+
+Price LEFT the range: tick -79087, range [-78180, -76140)
+
+Vault position closed (rebalance): liquidity 12316403890 withdrawn, NFT burned
+  minimum accepted: token0 57.735999337, token1 0 (−3%)
+  tx: https://explorer.solana.com/tx/2hJAfLHtMmrenEZ8raCE8qRXbJJKqdpygBpFobVwpUDJRjc7Bc42YkKYG3uYWVVb7oTZppB6w6VDGycYSaVKYQt1?cluster=devnet
+
+Balancing before reopening: 60.1695 NESS + 6.0711 USDN
+
+Vault swap 21.828858956 NESS: spot quote 8.006044, minimum 6.805137 (slippage 15%)
+  vault received 7.823004 USDN (price impact 2.29%)
+  pool price: 1 NESS = 0.367683 -> 0.351063 USDN
+  tx: https://explorer.solana.com/tx/4FLQSTVyFmyPAanemdBTDboo4UrbkBfHLzBMsJdYa4MojdJpoVw7qSJsmNWx3LxpqgQNQLzrXRx7bh5L7MWuNmrN?cluster=devnet
+
+Vault: 29twcb9Q3Exbsteew9DEbL3PK8d6onQULeYJB2mMRTfk
+  liquid NESS (for withdrawals): 31.347927435
+  total_deposited (book): 101.347927435   shares: 100
+Strategy: FCLM1La1GeLkPSaR7fRCnGGbiwigm2NTWCrmRrqDYuHK
+  pool: FXtAmHutuaAKpSh8KWvvGRS4L7rmhaLrjxcPMQKFtX7T   price 1 NESS = 0.351063 USDN
+  holds: 38.340645087 NESS + 13.894114 USDN  (≈ 77.9179 NESS at pool price)
+  allocated (net): 70 NESS   swaps: 4
+
+Vault position opened: ticks [-80640, -78540) = 1 NESS between 0.3148 and 0.3883 USDN
+  position NFT (owned by the vault's authority PDA): 5PDNRgvCpihsyvq3VNXv4VMSmcD5PdHUafopeW6BscC8
+  tx: https://explorer.solana.com/tx/5VwtHKTSNnzTXnYc9na3zZWpaZNWjFau31dmrZvNfhkgmujw5wYDrZkfzCvic9GT2e8uWrX4Guv5Cpo7TqjUfAbi?cluster=devnet
+
+Pool price: 1 NESS = 0.351063 USDN (tick -79550)
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+Authority PDA Ed3u3u7FCwxQkdNMF1M6zEwjM9P2yhyLzCPvmy4AMy23: 0.9439 SOL
+Strategy free tokens: 2.368978254 NESS + 0.277883 USDN
+Rebalances so far: 1
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+Vault CLMM position (NFT 5PDNRgvCpihsyvq3VNXv4VMSmcD5PdHUafopeW6BscC8):
+  range 1 NESS = 0.3148 … 0.3883 USDN, ticks [-80640, -78540) — IN RANGE, earning fees
+  liquidity 13694476114; holds ≈ 35.9717 NESS + 13.6162 USDN
+  explorer: https://explorer.solana.com/address/3HKeSZBZNUFJppfptLu15xYXs62mesZHCnJ2SwZrRLrU?cluster=devnet
+ness@guilDness:/mnt/c/Users/ness/almau-solana/week13-vault-position$ npx ts-node position.ts show
+
+Pool price: 1 NESS = 0.351063 USDN (tick -79550)
+Authority PDA Ed3u3u7FCwxQkdNMF1M6zEwjM9P2yhyLzCPvmy4AMy23: 0.9439 SOL
+Strategy free tokens: 2.368978254 NESS + 0.277883 USDN
+Rebalances so far: 1
+Vault CLMM position (NFT 5PDNRgvCpihsyvq3VNXv4VMSmcD5PdHUafopeW6BscC8):
+  range 1 NESS = 0.3148 … 0.3883 USDN, ticks [-80640, -78540) — IN RANGE, earning fees
+  liquidity 13694476114; holds ≈ 35.9717 NESS + 13.6162 USDN
+  explorer: https://explorer.solana.com/address/3HKeSZBZNUFJppfptLu15xYXs62mesZHCnJ2SwZrRLrU?cluster=devnet
+ness@guilDness:/mnt/c/Users/ness/almau-solana/week13-vault-position$

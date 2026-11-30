@@ -5,7 +5,7 @@
  * IDL can be found at `target/idl/week8_vault.json`.
  */
 export type Week8Vault = {
-  "address": "43w4g3oiwSRL4QJJtjwz8FU2VD7h9g4aKLfL3Y1YTozV",
+  "address": "CrnPgu9bTk75BJTiPDJSG2qBnmSQwRTnJSrfy1KYBvne",
   "metadata": {
     "name": "week8Vault",
     "version": "0.1.0",
